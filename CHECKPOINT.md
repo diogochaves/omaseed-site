@@ -3,6 +3,13 @@
 Where the work stopped and what comes next. Replace this file as the work moves on.
 
 ## Done
+- **The v0.18 to v0.29 features are on the page** (2026-12-08, draft version 4, not pushed yet):
+  the window's Space groups by folder, drive or tracker (`b`), paints by state or swarm health
+  (`B`), draws each group's health strip (a click sets `seeds:`), a drive's second line; the
+  palette and `?` have them. The demo gained a private tracker (`tracker-a.example`) and `hc`,
+  the tracker's count of whole copies, for the health. The copy in Views is by tracker, painted
+  by health. Text: copies already there, no room, shared files, the busy disk, `space` and
+  `files` for agents, layouts, Transmission imports, the add sheet, backups.
 - **The text caught up with v0.29.0** (2026-12-08, draft version 3): the agents headline says "no
   file is deleted without asking you first" (DIRECTION, Decided 2026-12-08), six agent lines
   (Delete and Queueing added to the settings replica, in the app's words), the pill and the
@@ -22,11 +29,6 @@ Where the work stopped and what comes next. Replace this file as the work moves 
   comparisons (DIRECTION). Checked in an omabox at 1920 and 412 px wide.
 
 ## Next (in this order)
-0. The v0.18 to v0.29 features not yet on the page: Space by folder, drive or tracker with the
-   swarm-health strip and paint (`b`, `B`, `seeds:`) in the mock; layouts in the Omarchy
-   section; a move that uses a copy already there, no-room refusals; the busy hard disk word;
-   the add sheet card (a program inside, the guessed category); Transmission imports (hybrids,
-   `.part` names); `omaseed space` and `files` for agents; backups with skins and layouts.
 1. At each release: the pill's words, the changelog entry (replace it on a new minor, with its
    heading "New in v0.X."), and the Roadmap by hand.
 2. Memory and CPU figures, measured in an omabox on the :8081 playground; `/install` and

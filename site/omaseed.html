@@ -290,7 +290,8 @@ kbd { font-size: .78em; color: var(--fg-bright); border: 1px solid var(--border)
 .tbl .dim0 { color: var(--fg-dark); }
 
 /* space: where the space goes */
-.space { position: absolute; inset: 0; padding: 10px 18px 14px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 8px; }
+.space { position: absolute; inset: 0; padding: 10px 18px 14px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 8px; }
+.space .s2 > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .space .s1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg-dark); font-size: 11px; }
 .space .s1 b { color: var(--fg-bright); font-size: 12px; font-weight: 600; margin-right: 8px; }
 .space .s2 { display: flex; gap: 10px; font-size: 11px; color: var(--fg-dark); white-space: nowrap; }
@@ -303,6 +304,31 @@ kbd { font-size: .78em; color: var(--fg-bright); border: 1px solid var(--border)
 .map .tb span { display: block; color: var(--fg-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .map .tb.cur { box-shadow: inset 0 2px 0 var(--st), inset 0 0 0 2px var(--accent); }
 .map .tb.sel { background: var(--fill-sel); }
+/* v0.25 to v0.26.2: by folder, drive or tracker; each group's swarm health; the health paint */
+.space .s1 button, .space .s1 span.on, .space .s1 > span { color: var(--fg-dark); padding: 0 !important; font: inherit; }
+.space .s1 .on { color: var(--fg-bright) !important; text-decoration: underline; text-underline-offset: 3px; }
+.space .s1 button:hover { color: var(--fg); }
+.space .split { display: flex; gap: 12px; overflow: hidden; }
+.space .split span { display: inline-flex; align-items: center; gap: 5px; }
+.sw { width: 8px; height: 8px; display: inline-block; background: var(--hc); }
+.map .gn { position: absolute; left: 6px; right: 6px; top: 2px; height: 14px; font-size: 10px; letter-spacing: .06em; color: var(--fg-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map .gn > * { color: inherit; font: inherit; padding: 0 !important; white-space: nowrap; }
+.map .gn button:hover { color: var(--fg-bright); }
+.map .gn small { font-size: 9px; border: 1px solid var(--hair); padding: 0 3px; }
+.map .dl { position: absolute; left: 6px; right: 6px; top: 18px; height: 12px; display: flex; gap: 6px; align-items: center; font-size: 9.5px; color: var(--fg-dark); white-space: nowrap; overflow: hidden; }
+.map .dl em { font-style: normal; overflow: hidden; text-overflow: ellipsis; }
+.map .db { flex: none; width: 54px; height: 5px; display: flex; background: var(--fill); }
+.map .db i { background: var(--fg-dark); } .map .db i.nt { background: repeating-linear-gradient(45deg, var(--fg-dark) 0 1px, transparent 1px 3px); }
+.map .hs { position: absolute; left: 6px; right: 6px; bottom: auto; display: flex; height: 4px; gap: 1px; top: 17px; }
+.map .dl + .hs { top: 32px; }
+.map .hs > * { height: 4px; min-width: 2px; padding: 0 !important; background: var(--hc); }
+.map .hs button { cursor: pointer; } .map .hs button:hover { outline: 1px solid var(--fg-bright); }
+.h-wellSeeded { --hc: var(--green); } .h-thin { --hc: var(--yellow); } .h-alone { --hc: var(--red); }
+.h-notCounted { --hc: repeating-linear-gradient(45deg, var(--red) 0 2px, transparent 2px 4px); } .h-unknown { --hc: var(--fill); } .h-incomplete { --hc: var(--st-down); }
+.sw.h-notCounted, .hs .h-notCounted { background: repeating-linear-gradient(45deg, var(--red) 0 2px, transparent 2px 4px); }
+.map .tb.hp.h-unknown { background: var(--fill); box-shadow: none; }
+.map .tb.hp.h-notCounted { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--red) 22%, transparent) 0 6px, color-mix(in srgb, var(--red) 8%, transparent) 6px 12px); }
+.map .tb.hp.h-unknown.cur, .map .tb.hp.cur { box-shadow: inset 0 2px 0 var(--st), inset 0 0 0 2px var(--accent); }
 .under { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; font-size: 11px; color: var(--fg-dark); }
 .under button { border: 1px solid var(--hair) !important; padding: 1px 7px !important; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); }
 
@@ -1201,10 +1227,10 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
   <section class="wrap sec" id="views">
     <div class="head">
       <p class="tag">Views</p>
-      <h2 class="two">See where your disk went. <span>Rows grouped by what needs you, one sorted table, or space: a map of what each folder and each torrent holds on disk.</span></h2>
+      <h2 class="two">See where your disk went. <span>Rows grouped by what needs you, one sorted table, or space: a map of what each folder, drive and tracker holds on disk, and how well it is seeded.</span></h2>
     </div>
     <div class="slices">
-      <article class="slice"><header><h3>Space</h3><p>Folders, then the torrents in them, each as big as it is on disk and coloured by what it's doing. The ones under 1 % wait in a line below. The folder under the cursor can be moved from there.</p></header><div class="rep k" id="repSpace"></div></article>
+      <article class="slice"><header><h3>Space</h3><p>Folders, drives or trackers (<kbd>b</kbd>), then the torrents in them, each as big as it is on disk. A strip under each group says how much is well seeded, thin, alone or no longer counted, and <kbd>B</kbd> paints the blocks that way. A drive also says what on it no torrent owns, and how much is free. The copy here is by tracker, painted by health; switch it in the window above.</p></header><div class="rep k" id="repSpace"></div></article>
       <article class="slice half"><header><h3>The files, by kind</h3><p>A torrent's files as chips: videos, audio, subtitles, images, books, archives, disc images, extras. Each chip says how many and how big, shows only those, and ticks or skips them all.</p></header><div class="rep k" id="repKinds"></div></article>
       <article class="slice half"><header><h3>Rows, or the table</h3><p>Rows under the five questions, "waiting · no seed" and "ready in 3 min" before any figure. Or the table, one sorted list. The tool beside the filter switches them; try it in the window above.</p></header><div class="rep k" id="repSkinA"></div></article>
     </div>
@@ -1212,6 +1238,8 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
       <div><h3>Five questions</h3><p>What needs you, what is arriving, what landed today, what is giving back and what is resting. The rail asks them, <kbd>1</kbd> to <kbd>5</kbd>.</p></div>
       <div><h3>Details tell the story</h3><p>One fact and a sentence, then what happened to the torrent, newest first: what went wrong, a move, a rename, a new category, when it finished, and its lines in the engine's log.</p></div>
       <div><h3>A title that says what you see</h3><p>"2 need you · 6 arriving, the next in 7 min". The speeds sit beside it, each with its last minute drawn under it.</p></div>
+      <div><h3>A strip is a filter</h3><p>A click on a piece of a group's strip keeps only those torrents, <code>seeds:alone</code>, in every display, and <kbd>ctrl+a</kbd> selects them. A click on a group's name goes to its folder, drive or tracker.</p></div>
+      <div><h3>The same sums for your agent</h3><p><code>omaseed space</code> answers "how much of this drive is on that tracker, and what could I download again?" in one call, with the groups the window draws.</p></div>
       <div><h3>A bar for the selection</h3><p>Pick torrents and a bar floats over the list: stop or start, recheck, move, category, tags, limits, delete. What an action came to shows in a strip above it.</p></div>
     </div>
   </section>
@@ -1237,9 +1265,12 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
       <article class="slice"><header><h3>Files you moved yourself</h3><p>A torrent whose files are gone says so, and where it last saw them. When its folder is on a drive that isn't mounted, it says to plug it in and recheck. When you moved the files yourself, <code>omaseed do locate</code>, from you or your agent, points it at the new folder: it moves nothing, checks every file is there at its size, then rechecks.</p></header><div class="rep plain k" id="repGone"></div></article>
     </div>
     <div class="blocks">
+      <div><h3>A busy hard disk, named</h3><p>When a hard disk under your downloads stays 90 % busy or more, the status line says "FOLDER 91 % busy". Its card says whether omaseed's torrents are the load or something else is, and links to the queue's settings and the downloads there.</p></div>
       <div><h3>Skipped files that still take space</h3><p>A file skipped after it was written stays on disk. omaseed says what skipped files hold, and "free the space" deletes exactly those, after a sheet that says what goes.</p></div>
-      <div><h3>Quitting asks first</h3><p>Quitting while a move runs asks first, and a paused move picks up at the next start.</p></div>
-      <div><h3>One after another</h3><p>A move started while another runs waits its turn. One that takes a few seconds just says so in the footer.</p></div>
+      <div><h3>A copy already there is used</h3><p>When every file a torrent needs is already at the destination, at its size, the move points the torrent there and rechecks it. The copy it left is deleted only once that check reaches 100 %; short of it, the torrent goes back and both copies stay.</p></div>
+      <div><h3>No room, no move</h3><p>The check adds up what lands on each drive, with what running moves still write there, and refuses a move that wouldn't fit, naming each drive's numbers.</p></div>
+      <div><h3>Shared files stay together</h3><p>Two torrents that share files are never split into different folders: a move that would do it is refused, and so is one where two torrents would land on the same file.</p></div>
+      <div><h3>One after another</h3><p>A move started while another runs waits its turn, and quitting while one runs asks first. A paused move picks up at the next start.</p></div>
       <div><h3>Then a summary</h3><p>A summary ends it, with "recheck" and "move back…". Recheck starts again only the torrents that were running before the move.</p></div>
       <div><h3>It tidies up after itself</h3><p>The folders a move leaves empty are removed, up to the folder you moved. A folder that still holds anything, a hidden file included, stays.</p></div>
       <div><h3>The loose files come back too</h3><p>Move back brings back the files no torrent owns that a folder move carried. A file changed at the new place since stays there, and the summary names it.</p></div>
@@ -1252,7 +1283,7 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
       <h2 class="two">Your coding agent can look after your torrents, as far as you let it. <span>Ask Claude Code, Codex, pi or Gemini why a download stopped, and it asks omaseed. Nothing that changes a torrent runs until you allow it, and no file is deleted without asking you first.</span></h2>
     </div>
     <div class="slices">
-      <article class="slice half"><header><h3>It reads what the window says</h3><p><code>omaseed status</code>, <code>errors</code>, <code>log</code> and <code>moves</code> ask the running omaseed, in the window's words or as JSON. They keep logins, API keys and passkeys out.</p></header><div class="rep plain k" id="repTerm"></div></article>
+      <article class="slice half"><header><h3>It reads what the window says</h3><p><code>omaseed status</code>, <code>errors</code>, <code>log</code>, <code>moves</code>, <code>space</code> and <code>files</code> ask the running omaseed, in the window's words or as JSON, and <code>status</code> says when a hard disk is what slows downloads. They keep logins, API keys and passkeys out.</p></header><div class="rep plain k" id="repTerm"></div></article>
       <article class="slice half"><header><h3>You decide what it may do</h3><p>Settings › General › Agents has six lines. Reads, on or off. Fixes, retry, start here, stop, start, the queue's order, recheck, reannounce, pause, resume, dismiss and locate: off, ask or allow. Moves, Remove, Delete and Queueing: off or ask, never more.</p></header><div class="rep k" id="repGate"></div></article>
       <article class="slice"><header><h3>One window asks you</h3><p>When a line says ask, omaseed opens a window of its own with what the agent wants to do, to what and where. A plan comes as one window: each torrent ticked, so you can untick some. Esc refuses, and nothing happens if nobody answers in 2 minutes.</p></header><div class="rep k" id="repAsk"></div></article>
     </div>
@@ -1262,7 +1293,7 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
       <div><h3>A remove comes back, a delete asks</h3><p>Remove takes off the list a torrent whose files are gone, never its files, and keeps it 30 days for add back. A delete says how much goes for good, takes only the torrent's own files, and is refused while another torrent still uses them.</p></div>
       <div><h3>A skill your agent finds</h3><p><code>omaseed skill link</code> puts omaseed's guide where agents look for skills, so one started anywhere loads it when you ask about a download.</p></div>
       <div><h3>Your agent's settings are the wall</h3><p><code>omaseed help agents</code> prints deny rules for your agent's own settings, filled in with your server's address, so the agent stays out of the server itself.</p></div>
-      <div><h3>Skins it makes for you</h3><p>"Make omaseed warmer, and rounder": a skin is a <code>skin.json</code> of shapes, fonts and densities in your theme's colours. <code>omaseed check</code> shows it on invented torrents first.</p></div>
+      <div><h3>Skins and layouts it makes for you</h3><p>"Make omaseed warmer, and rounder": a skin is a <code>skin.json</code> of shapes, fonts and densities in your theme's colours, a layout a <code>layout.json</code> of where things sit. <code>omaseed check</code> shows either on invented torrents first.</p></div>
     </div>
   </section>
 
@@ -1308,8 +1339,8 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
         <div><h3>Each engine's own settings</h3><p>Speed, privacy, connection with its port test, seeding, queue and downloads, read from that engine and written back to it. Deluge's plugins too.</p></div>
         <div><h3>Finds the one on this PC</h3><p>First run looks for qBittorrent, Transmission and Deluge on this machine and signs in, or offers to install qBittorrent.</p></div>
         <div><h3>Several within reach</h3><p>The others wait at the foot of the rail, with what omaseed last saw on each. <kbd>ctrl+s</kbd>, the omaseed menu, the tray and the bar widget switch between them.</p></div>
-        <div><h3>A library moves over</h3><p>Export one engine's torrents, each with its folder, labels, limits and renames, and import them into another. What the new engine can't keep is listed before anything is added.</p></div>
-        <div><h3>Says what went wrong</h3><p>A server that stops answering gets a band in plain words, with "retry now", "edit login" or "switch server". After a restart it is seen again within a second or two.</p></div>
+        <div><h3>A library moves over</h3><p>Export one engine's torrents, each with its folder, labels, limits and renames, and import them into another. What the new engine can't keep or can't take is listed before anything is added. Into Transmission, hybrid torrents check whole and seed; out of it, unfinished files leave with their own names.</p></div>
+        <div><h3>Says what went wrong</h3><p>A server that stops answering gets a band in plain words, with "retry now", "edit login" or "switch server", and "busy writing to FOLDER" when its hard disk is why. After a restart it is seen again within a second or two.</p></div>
       </div>
       <div class="reps"><div class="rep plain k" id="repDown"></div><div class="rep k" id="repSrv"></div><div class="rep plain k" id="repCert"></div></div>
     </div>
@@ -1333,12 +1364,12 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
         <div class="rep k" id="repLog"></div></article>
     </div>
     <div class="blocks">
-      <div><h3>Every theme, live</h3><p>All <span id="nThemes">22</span> bundled themes, the light ones too, with your font, base size, transparency and window rounding.</p></div>
+      <div><h3>Every theme, live</h3><p>All <span id="nThemes">22</span> bundled themes, the light ones too, with your font, base size, transparency and window rounding. Text reads at 4.5:1 in every one: a colour that falls short is shifted just enough, and this page does the same.</p></div>
       <div><h3>In the Omarchy menu</h3><p>Trigger › Torrents, added and taken away by a switch in Settings: open, add, search, the speeds, pause or resume, servers and settings, from the menu or by typing <code>torr</code>.</p></div>
       <div><h3>Adds open where you are</h3><p>A magnet or <code>.torrent</code> from the browser or the file manager opens the add sheet in a small window on the workspace you are on, and a notice says when the server has it.</p></div>
       <div><h3>Any Linux, too</h3><p>Built for Omarchy, and runs on any Linux with a bundled theme when Omarchy isn't there.</p></div>
       <div><h3>Screen readers</h3><p>Every row, control and piece of text can be found, and controls are named by what they do, not by a glyph or a key. The bar widget too, once the shell runs on Quickshell 0.3.2 or later.</p></div>
-      <div><h3>Readable in every theme</h3><p>Text reads at 4.5:1 against the window in every theme. A colour that falls short is shifted just enough, and the rest are kept exactly. The copy on this page does the same.</p></div>
+      <div><h3>Your own layout</h3><p>Where things sit is a layout of its own, apart from the skin: the display, the columns, the rail's groups, the details' place and size. The rail can go on the right and the status line on top. A <code>layout.json</code> that you, or your agent, can write.</p></div>
     </div>
   </section>
 
@@ -1351,10 +1382,10 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
       <article class="card"><div class="thumb rep k" id="repSearch" aria-hidden="true"></div><div class="tx"><h3>Search through your own server</h3><p>omaseed asks the search plugins you installed on your qBittorrent, folds the copies of a torrent into one row, and says which you already have. It names, ships and scrapes no site.</p></div></article>
       <article class="card"><div class="thumb rep k" id="repCrAny" aria-hidden="true"></div><div class="tx"><h3>Make a torrent from a folder</h3><p>For anyone, it seeds at once from where the files are. For a private tracker, it is saved for the upload, and your passkey is only ever shown as dots.</p></div></article>
       <article class="card"><div class="thumb rep k" id="repAlt" aria-hidden="true"></div><div class="tx"><h3>Turtle and burst</h3><p>Two speed presets from the status line: turtle slows it down, burst opens it up for 30 min, an hour, or until you stop it, then turtle comes back.</p></div></article>
-      <article class="card"><div class="thumb rep k" id="repMatch" aria-hidden="true"></div><div class="tx"><h3>The add sheet knows your library</h3><p>Your newest downloads waiting, a torrent you already have caught before it is added twice, the same files on disk found so it seeds without downloading.</p></div></article>
+      <article class="card"><div class="thumb rep k" id="repMatch" aria-hidden="true"></div><div class="tx"><h3>The add sheet knows your library</h3><p>A torrent you already have caught before it is added twice, the same files on disk found so it seeds without downloading, the category guessed from your torrents from that tracker, and a program inside a film's torrent called out.</p></div></article>
       <article class="card"><div class="thumb rep k" id="repLast" aria-hidden="true"></div><div class="tx"><h3>It asks before it costs you a seed</h3><p>Deleting files another torrent still seeds, or the last copy anyone has, gets a question first, with "stop instead".</p></div></article>
       <article class="card"><div class="thumb rep k" id="repErr" aria-hidden="true"></div><div class="tx"><h3>Why it errored</h3><p>The reason from the engine's log, in plain words, on the torrent, with the keys that fix it. A move the engine accepted and then couldn't do says so too.</p></div></article>
-      <article class="card"><div class="thumb rep k" id="repBak" aria-hidden="true"></div><div class="tx"><h3>Backups</h3><p>A qBittorrent's torrents to one private file, each with its folder, category, tags, limits and file priorities; its settings to a readable file with no password in it.</p></div></article>
+      <article class="card"><div class="thumb rep k" id="repBak" aria-hidden="true"></div><div class="tx"><h3>Backups</h3><p>A qBittorrent's torrents to one private file, each with its folder, category, tags, limits and file priorities; its settings to a readable file with no password in it. Your skins and layouts go in too.</p></div></article>
       <article class="card"><div class="thumb rep k" id="repSkinB" aria-hidden="true"></div><div class="tx"><h3>A second skin</h3><p>Console redraws the whole window in place, with its own faces and cut corners, over any Omarchy theme. Try it under the window above.</p></div></article>
       <article class="card"><div class="thumb rep k" id="repPause" aria-hidden="true"></div><div class="tx"><h3>Pause torrents</h3><p>Stops what is running and remembers exactly those, across a restart, so resume torrents leaves the ones you kept stopped alone.</p></div></article>
     </div>
@@ -1560,18 +1591,18 @@ const ROWS = [
   ["debian-13.2.0-amd64-DVD-1.iso", "linux", [], 3.98, 0, "meta", "0 / 4", 7, 6, 0, 0, 0, "example.net"],
   ["NixOS minimal 26.05 x86_64.iso", "linux", [], 1.02, 22.7, "stall", "0 / 2", 3, 2, 0, 0, .02, "example.net", { lastData: 128 }],
   ["omarchy-4.5.0-x86_64.iso", "linux", [], 1.95, 0, "queue", "0 / 0", 4, 0, 0, 0, 0, "example.net"],
-  ["Spring (2019) 4K (CC-BY)", "movies", ["4k", "private"], 4.61, 100, "done", "0 / 4", 6, 4, 0, 210, .42, "example.org", { landed: 94 }],
+  ["Spring (2019) 4K (CC-BY)", "movies", ["4k", "private"], 4.61, 100, "done", "0 / 4", 6, 4, 0, 210, .42, "tracker-a.example", { landed: 94 }],
   ["Agent 327 Operation Barbershop (CC-BY)", "movies", [], .62, 100, "done", "0 / 0", 9, 0, 0, 0, .1, "example.org", { landed: 236 }],
-  ["Blender 5.1 LTS linux-x64.tar.xz", "linux", [], .412, 100, "seed", "0 / 3", 4, 5, 0, 480, 3.42, "example.net"],
-  ["Big Buck Bunny 4K (CC-BY)", "movies", ["4k", "private"], 3.92, 100, "seed", "0 / 7", 4, 9, 0, 64, 5.60, "example.org"],
-  ["ubuntu-26.04.1-desktop-amd64.iso", "linux", ["keep"], 6.11, 100, "seed", "0 / 0", 4, 0, 0, 0, 4.75, "example.net"],
-  ["Tears of Steel 4K (CC-BY)", "movies", ["4k", "private"], 6.20, 100, "seed", "0 / 2", 1, 2, 0, 32, 1.12, "example.org"],
+  ["Blender 5.1 LTS linux-x64.tar.xz", "linux", [], .412, 100, "seed", "0 / 3", 4, 5, 0, 480, 3.42, "example.net", { hc: 14 }],
+  ["Big Buck Bunny 4K (CC-BY)", "movies", ["4k", "private"], 3.92, 100, "seed", "0 / 7", 4, 9, 0, 64, 5.60, "tracker-a.example", { hc: 0 }],
+  ["ubuntu-26.04.1-desktop-amd64.iso", "linux", ["keep"], 6.11, 100, "seed", "0 / 0", 4, 0, 0, 0, 4.75, "example.net", { hc: 38 }],
+  ["Tears of Steel 4K (CC-BY)", "movies", ["4k", "private"], 6.20, 100, "seed", "0 / 2", 1, 2, 0, 32, 1.12, "tracker-a.example"],
   ["LibreOffice 26.8.1 Linux x86_64 rpm.tar.gz", "linux", [], .33, 100, "check", "0 / 0", 4, 2, 0, 0, 2.95, "example.net"],
-  ["Sintel 1080p (CC-BY)", "movies", ["private"], 1.09, 100, "seed", "0 / 1", 2, 3, 0, 0, 2.10, "example.org"],
-  ["Elephants Dream 1080p (CC-BY)", "movies", ["private"], 2.03, 0, "err", "0 / 0", 0, 0, 0, 0, 0, "example.org"],
-  ["OpenStreetMap planet-260908.osm.pbf", "none", ["keep"], 81.4, 100, "stop", "0 / 0", 9, 0, 0, 0, .64, "trackerless"],
+  ["Sintel 1080p (CC-BY)", "movies", ["private"], 1.09, 100, "seed", "0 / 1", 2, 3, 0, 0, 2.10, "tracker-a.example"],
+  ["Elephants Dream 1080p (CC-BY)", "movies", ["private"], 2.03, 0, "err", "0 / 0", 0, 0, 0, 0, 0, "tracker-a.example"],
+  ["OpenStreetMap planet-260908.osm.pbf", "none", ["keep"], 81.4, 100, "stop", "0 / 0", 9, 0, 0, 0, .64, "trackerless", { hc: 31 }],
   ["Wikipedia enwiki-20261001-pages-articles.xml.bz2", "none", ["keep"], 24.7, 61.0, "stop", "0 / 0", 18, 9, 0, 0, .12, "trackerless"],
-  ["Wikimedia Commons Pictures of the Year 2025", "none", [], .21, 100, "stop", "0 / 0", 3, 0, 0, 0, 1.6, "trackerless"],
+  ["Wikimedia Commons Pictures of the Year 2025", "none", [], .21, 100, "stop", "0 / 0", 3, 0, 0, 0, 1.6, "trackerless", { hc: -1 }],
 ].map(([name, cat, tags, size, prog, st, sp, swarm, wait, dl, ul, ratio, trk, more], id) =>
   ({ id, name, cat, tags, size, prog, st, sp, swarm, wait, dl, ul, ratio, trk, ...(more || {}), was: st === "stop" ? "stop" : st, added: (id * 5 + 2), path: "/data/torrents" + (cat === "none" ? "" : "/" + cat), opts: { seq: false, flp: false, sup: false, auto: true } }));
 ROWS.find(r => r.st === "err").cause = "no access";
@@ -1634,7 +1665,7 @@ const FREE = 1800;                                                     // GB fre
 // ── the window (v0.5.0's frame, v0.6.0's search) ─────────────────────────────────
 // S.filter: { k: "status", v: "all" } is the library; k "q" one of the five questions; "cat",
 // "folder", "tag", "trk" the rail's places; "ids" a move's torrents.
-const S = { face: "lib", filter: { k: "status", v: "all" }, q: "", cur: 0, sel: new Set(), tab: 0, range: 1, disp: "rows", sort: "added", fold: null, alt: false };
+const S = { by: "folder", paint: "state", face: "lib", filter: { k: "status", v: "all" }, q: "", cur: 0, sel: new Set(), tab: 0, range: 1, disp: "rows", sort: "added", fold: null, alt: false };
 const RANGES = [["1h", 3600, 60], ["24h", 86400, 144], ["7d", 604800, 168], ["30d", 2592000, 120], ["1y", 31536000, 365]];
 const app = $("app");
 let L = null, A = null;                                                // the open layer (menu, sheet), the add sheet's state
@@ -1697,7 +1728,9 @@ function matches(r, f) {
 // the filter matches words in any order and ignores the dots, dashes and underscores between them (v0.4.0)
 const norm = s => s.toLowerCase().replace(/[._\-]+/g, " ");
 const wordsMatch = (name, q) => norm(q).split(/\s+/).filter(Boolean).every(w => norm(name).includes(w));
-const visible = () => ROWS.filter(r => matches(r, S.filter) && (!S.q || wordsMatch(r.name, S.q)));
+const seedsWord = () => (S.q.match(/(?:^|\s)seeds:(\w+)/) || [])[1];
+const qWords = () => S.q.replace(/(?:^|\s)seeds:\w*/g, " ").trim();
+const visible = () => { const hw = seedsWord(), w = qWords(); return ROWS.filter(r => matches(r, S.filter) && (!hw || HW[hw] === health(r)) && (!w || wordsMatch(r.name, w))); };
 const SORTS = { added: ["added", "newest first", (a, b) => b.addedAt - a.addedAt], name: ["name", "a to z", (a, b) => a.name.localeCompare(b.name)], size: ["size", "largest first", (a, b) => b.size - a.size],
   progress: ["progress", "most done first", (a, b) => b.prog - a.prog], ready: ["time to ready", "soonest first", (a, b) => (toReady(a) ?? 1e12) - (toReady(b) ?? 1e12)], ratio: ["ratio", "highest first", (a, b) => b.ratio - a.ratio], dl: ["download speed", "fastest first", (a, b) => b.dl - a.dl] };
 const ordered = () => { const v = visible().sort(SORTS[S.sort][2]); return S.disp === "rows" ? QS5.flatMap(([k]) => v.filter(r => qOf(r) === k)) : v; };
@@ -1726,7 +1759,7 @@ function rail() {
       + grp(`categories${jp("カテゴリ")}`, place("cat", "all", "", "all") + cats.map(c => place("cat", c, ms("category", "▭"))).join("") + place("cat", "none", "·"))
       + foldersHTML()
       + grp("tags", place("tag", "all", "", "all") + ["4k", "keep", "private"].map(t => place("tag", t, "#")).join("") + place("tag", "untagged", "·"))
-      + grp(`trackers${jp("トラッカー")}`, place("trk", "all", "", "all") + ["example.net", "example.org"].map(t => place("trk", t, ms("radar", "◦"))).join("") + place("trk", "trackerless", "·"));
+      + grp(`trackers${jp("トラッカー")}`, place("trk", "all", "", "all") + [...new Set(ROWS.map(r => r.trk))].filter(t => t !== "trackerless").sort().map(t => place("trk", t, ms("radar", "◦"))).join("") + place("trk", "trackerless", "·"));
   }
   const srv = `<div class="rsrv"><div class="rgh fo" data-kb="ctrl+s">servers${jp("サーバー")}<span class="n">${pad2(SERVERS.length)}</span></div>${SERVERS.map((v, i) =>
     rrow({ t: v.name, g: `<span class="dot ${v.dot}"></span>`, n: i ? v.count : pad2(ROWS.length), data: `data-srv="${i}"`, cls: i ? "" : "pk", tip: `${v.name} · ${v.addr}${i ? "" : " · right-click for its menu"}` })).join("")}</div>`;
@@ -1864,28 +1897,54 @@ function splitMap(items, x, y, w, h, out) {
   if (w >= h) { splitMap(items.slice(0, k), x, y, w * f, h, out); splitMap(items.slice(k), x + w * f, y, w * (1 - f), h, out); }
   else { splitMap(items.slice(0, k), x, y, w, h * f, out); splitMap(items.slice(k), x, y + h * f, w, h * (1 - f), out); }
 }
+// swarm health (v0.25, board 69 SB4, SB5): the tracker's count of whole copies, you included; thin under 10
+const THIN = 10, HW = { well: "wellSeeded", thin: "thin", alone: "alone", nocount: "notCounted", unknown: "unknown", incomplete: "incomplete" };
+const HEALTHS = [["wellSeeded", "well seeded", "well"], ["thin", "thin", "thin"], ["alone", "alone", "alone"], ["notCounted", "no count", "nocount"], ["unknown", "unknown", "unknown"], ["incomplete", "incomplete", "incomplete"]];
+const HCOL = { wellSeeded: "--green", thin: "--yellow", alone: "--red", notCounted: "--red", unknown: "--fg-dark", incomplete: "--st-down" };
+const seedersOf = r => r.hc ?? r.swarm, isPriv = r => r.tags.includes("private");
+const health = r => { const n = seedersOf(r); return r.prog < 100 ? "incomplete" : n < 0 ? "unknown" : n === 0 ? "notCounted" : n === 1 ? "alone" : n < THIN ? "thin" : "wellSeeded"; };
+const healthFact = r => { const h = health(r); return h === "incomplete" ? `${Math.min(99, Math.floor(r.prog))} %` : h === "unknown" ? "not asked yet" : h === "notCounted" ? (isPriv(r) ? "replaced?" : "no count") : h === "alone" ? "only you" : `${seedersOf(r)} seeders`; };
+const healthSplit = rs => { const tot = rs.reduce((a, r) => a + r.size, 0) || 1; return HEALTHS.map(([h, w, k]) => ({ h, w, k, v: rs.filter(r => health(r) === h).reduce((a, r) => a + r.size, 0) / tot })).filter(x => x.v > 0); };
+const strip = (rs, live) => `<div class="hs">${healthSplit(rs).map(x => `<${live ? `button type="button" data-hp="${x.k}"` : "i"} class="h-${x.h}" style="width:${(x.v * 100).toFixed(2)}%" title="${x.w} ${Math.round(x.v * 100)} %"></${live ? "button" : "i"}>`).join("")}</div>`;
+// drives (v0.25, SB8): the mount under a torrent's folder, its size, and what on it no torrent owns
+const DRIVE_SIZE = { "/data": 4000, "/mnt/fast": 1000 };
+const mountOf = p => DRIVES.find(d => p === d || p.startsWith(d + "/")) || "elsewhere";
+const driveLine = d => { if (!DRIVE_SIZE[d]) return `<em>omaseed can't see this drive</em>`;
+  const t = ROWS.filter(r => mountOf(r.path) === d).reduce((a, r) => a + r.size, 0), sz = DRIVE_SIZE[d], free = FREE_ON[d] ?? 0, not = Math.max(0, sz - free - t);
+  return `<span class="db"><i style="width:${t / sz * 100}%"></i><i class="nt" style="width:${not / sz * 100}%"></i></span><em>${gb(t)} torrents · ${gb(not)} not torrents · ${gb(free)} free of ${gb(sz)}</em>`; };
+const privTrk = t => { const rs = ROWS.filter(r => r.trk === t); return rs.length && rs.every(isPriv); };
+const GROUP = { folder: r => r.path, drive: r => mountOf(r.path), tracker: r => r.trk };
+// the map's blocks, grouped and painted, into a box W×H: the window's Space and the copy in Views both draw it
+function spaceMap(rows, by, paint, W, H, live) {
+  const tot = rows.reduce((a, r) => a + r.size, 0), big = rows.filter(r => r.size / tot >= .01), byG = {};
+  big.forEach(r => (byG[GROUP[by](r)] ||= []).push(r));
+  const groups = Object.entries(byG).map(([p, rs]) => ({ p, rs: rs.sort((a, b) => b.size - a.size), all: rows.filter(r => GROUP[by](r) === p), v: rs.reduce((a, r) => a + r.size, 0) })).sort((a, b) => b.v - a.v), fr = [];
+  splitMap(groups, 0, 0, W, H, fr); let html = "";
+  for (const f of fr) {
+    const g = f.it, head = by === "drive" ? 38 : 24;
+    html += `<div class="fd" style="left:${f.x}px;top:${f.y}px;width:${f.w - 1}px;height:${f.h - 1}px"><div class="gn"><${live ? `button type="button" data-grp="${esc(g.p)}"` : "span"}>${esc(g.p)}${by === "tracker" && privTrk(g.p) ? ` <small>private</small>` : ""} · ${gb(g.v)}</${live ? "button" : "span"}></div>${by === "drive" ? `<div class="dl">${driveLine(g.p)}</div>` : ""}${strip(g.all, live)}</div>`;
+    const ts = []; splitMap(g.rs.map(r => ({ r, v: r.size })), f.x + 1, f.y + head + 1, f.w - 3, f.h - head - 3, ts);
+    for (const t of ts) { const r = t.it.r, hp = paint === "health", h = health(r), c = hp ? HCOL[h] : glyph(r)[1], fact = hp ? healthFact(r) : words(r).fact;
+      html += `<div class="tb${hp ? " hp h-" + h : ""}${live && r.id === S.cur ? " cur" : ""}${live && S.sel.has(r.id) ? " sel" : ""}" data-id="${r.id}" style="--st:var(${c});left:${t.x + 1}px;top:${t.y + 1}px;width:${Math.max(0, t.w - 2)}px;height:${Math.max(0, t.h - 2)}px" title="${esc(r.name)} · ${gb(r.size)} · ${esc(fact)}">${t.w >= 70 ? `<b>${esc(r.name)}</b>` : ""}${t.h >= 50 && t.w >= 70 ? `<span>${gb(r.size)} · ${esc(fact)}</span>` : ""}</div>`; }
+  }
+  return html;
+}
+const spaceLine = (by, paint, live) => { const o = (k, v, cur) => live ? `<button type="button" class="${v === cur ? "on" : ""}" data-${k}="${v}">${v}</button>` : `<span class="${v === cur ? "on" : ""}">${v}</span>`;
+  return `by ${["folder", "drive", "tracker"].map(v => o("by", v, by)).join(" · ")} · paint ${["state", "health"].map(v => o("paint", v, paint)).join(" · ")}`; };
+const splitWords = rs => healthSplit(rs).map(x => `<span><i class="sw h-${x.h}"></i>${x.w} ${x.v < .005 ? "<1" : Math.round(x.v * 100)} %</span>`).join("") + `<span>thin: under ${THIN}</span>`;
 function spaceHTML(el, rows) {
   el.className = "";
-  const tot = rows.reduce((a, r) => a + r.size, 0), cur = byId(S.cur), small = rows.filter(r => r.size / tot < .01), big = rows.filter(r => r.size / tot >= .01);
-  const byF = {}; big.forEach(r => (byF[r.path] ||= []).push(r));
-  const folders = Object.entries(byF).map(([p, rs]) => ({ p, rs: rs.sort((a, b) => b.size - a.size), v: rs.reduce((a, r) => a + r.size, 0) })).sort((a, b) => b.v - a.v);
-  el.innerHTML = `<div class="space"><div class="s1"><b>Where the space goes</b>${gb(tot)} in ${rows.length} torrents · by folder, then torrent${cur ? ` · the cursor on ${esc(cur.name)}` : ""}</div>
-    <div class="s2"><span>${esc(cur?.path || "")} · ${plural(ROWS.filter(r => r.path === cur?.path).length, "torrent", "torrents")} · ${gb(ROWS.filter(r => r.path === cur?.path).reduce((a, r) => a + r.size, 0))}</span><button type="button" data-a="mvf">move this folder…</button></div>
+  const tot = rows.reduce((a, r) => a + r.size, 0), cur = byId(S.cur), small = rows.filter(r => r.size / tot < .01), hw = seedsWord();
+  const left = S.paint === "health" ? `<span class="split">${splitWords(rows)}</span>` : `<span>${esc(cur?.path || "")} · ${plural(ROWS.filter(r => r.path === cur?.path).length, "torrent", "torrents")} · ${gb(ROWS.filter(r => r.path === cur?.path).reduce((a, r) => a + r.size, 0))}</span>`;
+  el.innerHTML = `<div class="space"><div class="s1"><b>Where the space goes</b>${gb(tot)} in ${plural(rows.length, "torrent", "torrents")} · ${spaceLine(S.by, S.paint, true)}${hw ? ` · <span class="on">seeds:${hw}</span>` : ""}${cur ? ` · the cursor on ${esc(cur.name)}` : ""}</div>
+    <div class="s2">${left}${S.by === "folder" ? `<button type="button" data-a="mvf">move this folder…</button>` : ""}</div>
     <div class="map" id="map"></div><div class="under">${small.length ? `<span>under 1 %:</span>${small.slice(0, 4).map(r => `<button type="button" data-id="${r.id}" title="${esc(r.name)}">${esc(r.name.length > 26 ? r.name.slice(0, 12) + "…" + r.name.slice(-12) : r.name)} · ${gb(r.size)}</button>`).join("")}${small.length > 4 ? `<span>… ${small.length - 4} more</span>` : ""}` : ""}</div></div>`;
-  requestAnimationFrame(() => {
-    const m = $("map"); if (!m) return; const W = m.clientWidth, H = m.clientHeight, fr = [], out = [];
-    splitMap(folders, 0, 0, W, H, fr);
-    let html = "";
-    for (const f of fr) {
-      const head = fr.length > 1 ? 17 : 0;
-      html += `<div class="fd" style="left:${f.x}px;top:${f.y}px;width:${f.w - 1}px;height:${f.h - 1}px">${head ? `<span>${esc(f.it.p)} · ${gb(f.it.v)}</span>` : ""}</div>`;
-      const ts = []; splitMap(f.it.rs.map(r => ({ r, v: r.size })), f.x + 1, f.y + head + 1, f.w - 3, f.h - head - 3, ts);
-      for (const t of ts) { const r = t.it.r, [, c] = glyph(r), w = words(r);
-        html += `<div class="tb${r.id === S.cur ? " cur" : ""}${S.sel.has(r.id) ? " sel" : ""}" data-id="${r.id}" style="--st:var(${c});left:${t.x + 1}px;top:${t.y + 1}px;width:${Math.max(0, t.w - 2)}px;height:${Math.max(0, t.h - 2)}px" title="${esc(r.name)} · ${gb(r.size)}">${t.w >= 70 ? `<b>${esc(r.name)}</b>` : ""}${t.h >= 50 && t.w >= 70 ? `<span>${gb(r.size)} · ${esc(w.fact)}</span>` : ""}</div>`; }
-    }
-    m.innerHTML = html;
-  });
+  requestAnimationFrame(() => { const m = $("map"); if (m) m.innerHTML = rows.length ? spaceMap(rows, S.by, S.paint, m.clientWidth, m.clientHeight, true) : ""; });
 }
+// b goes round the groupings, B switches the paint; a group's name goes to its place, a piece of its strip sets seeds: (v0.25, v0.26.2)
+const spaceBy = v => { S.by = v || { folder: "drive", drive: "tracker", tracker: "folder" }[S.by]; render(); };
+const spacePaint = v => { S.paint = v || (S.paint === "state" ? "health" : "state"); render(); };
+const spacePlace = p => { S.filter = S.by === "tracker" ? { k: "trk", v: p } : { k: "folder", v: p }; };
 
 // ── details, as the story ──
 const evTime = t => { const d = new Date(t), d0 = new Date(t); d0.setHours(0, 0, 0, 0); const n = Math.round((today - d0) / 86400000);
@@ -2826,6 +2885,9 @@ function commands() {
     c("create a torrent from a folder…", "ctrl+n", "library", null, () => openCreate(), "new make"),
     c("search…", "ctrl+f", "view", null, () => face("search"), "find plugins"),
     ...["rows", "table", "space"].map(d => c(`show as ${d}`, "", "library", S.disp === d ? `already ${d}` : null, () => show(d), "display")),
+    ...["folder", "drive", "tracker"].map(v => c(`space by ${v}`, "b", "space", S.disp === "space" && S.by === v ? `already by ${v}` : null, () => { S.disp = "space"; S.face = "lib"; spaceBy(v); }, "group display")),
+    c(S.paint === "health" ? "paint space by state" : "paint space by health", "B", "space", null, () => { S.disp = "space"; S.face = "lib"; spacePaint(); }, "swarm seeders colour"),
+    ...HEALTHS.map(([, w, k]) => c(`seeds:${k}`, "", "filter", null, () => { S.face = "lib"; S.q = (qWords() + " seeds:" + k).trim(); render(); }, `${w} swarm health`)),
     ...QS5.map(([k, t], i) => c(t, String(i + 1), "library", null, () => { S.face = "lib"; S.filter = { k: "q", v: k }; render(); }, "question")),
     c(app.classList.contains("fold") ? "unfold the rail" : "fold the rail", "ctrl+b", "view", null, () => { app.classList.toggle("fold"); app.classList.toggle("unfold", !app.classList.contains("fold")); rail(); }),
     c("the omaseed menu", "ctrl+.", "app", null, () => openMenuKind("amenu", $("mark"), {})),
@@ -2954,6 +3016,13 @@ const pick = (e, id) => {
   S.cur = id;
 };
 $("list").addEventListener("click", e => {
+  const sp = e.target.closest("[data-by],[data-paint],[data-grp],[data-hp]");
+  if (sp) { const d = sp.dataset;
+    if (d.by) spaceBy(d.by); else if (d.paint) spacePaint(d.paint);
+    else { const g = (d.grp ?? sp.closest(".fd")?.querySelector("[data-grp]")?.dataset.grp); if (g != null) spacePlace(g);
+      if (d.hp) { S.q = (qWords() + " seeds:" + d.hp).trim(); note(`seeds:${d.hp} · ctrl+a selects them, esc clears the word`, "dim"); }
+      render(); }
+    return; }
   const fx = e.target.closest("[data-fix]"); if (fx) { const id = +fx.closest("[data-id]").dataset.id; S.cur = id; keyAct(fx.dataset.fix)?.(); return; }
   const row = e.target.closest("[data-id]"); if (!row) return; pick(e, +row.dataset.id); list(); details(); floating(); });
 $("list").addEventListener("dblclick", e => { const row = e.target.closest("[data-id]"); if (row) { S.tab = 0; details(); } });
@@ -3125,7 +3194,8 @@ app.addEventListener("keydown", e => {
   clearTimeout(altHold); app.classList.remove("alt");
   if (e.ctrlKey && !e.altKey) {
     const c = k.toLowerCase(), act = { s: () => layer("pal", { q: "", i: 0, srv: true }), f: () => face("search"), n: () => openCreate(), b: () => { app.classList.toggle("fold"); app.classList.toggle("unfold", !app.classList.contains("fold")); rail(); },
-      ".": () => openMenuKind("amenu", $("mark"), {}), k: demoOnly("jump to a torrent") }[c] || (e.shiftKey && c === "p" ? openPal : null);
+      ".": () => openMenuKind("amenu", $("mark"), {}), k: demoOnly("jump to a torrent"),
+      a: e.target.tagName === "INPUT" || S.face !== "lib" ? null : () => { visible().forEach(r => S.sel.add(r.id)); render(); } }[c] || (e.shiftKey && c === "p" ? openPal : null);
     if (act) { e.preventDefault(); layer(null); act(); }
     return;
   }
@@ -3220,6 +3290,7 @@ function keyAct(k) {
     "[": () => setRange(S.range - 1), "]": () => setRange(S.range + 1),
     "/": () => { S.face = "lib"; render(); $("q")?.focus(); },
     "?": () => { tried("help"); layer("help"); }, ",": demoOnly("settings"),
+    b: () => { if (lib && S.disp === "space") spaceBy(); }, B: () => { if (lib && S.disp === "space") spacePaint(); },
     0: q(0), 1: q(1), 2: q(2), 3: q(3), 4: q(4), 5: q(5),
   }[k];
 }
@@ -3387,7 +3458,7 @@ const HELPROWS = [
   ["move", "Get around the window without the mouse.", [["j k", "Move the cursor down and up"], ["g G", "Jump to the first or the last torrent"], ["h l", "Move focus between the rail, the table and the details"], ["/", "Filter the table by name, category, tag or hash"], ["1–5 0", "1 needs you, 2 arriving, 3 landed today, 4 giving back, 5 resting; 0 the library. Type is:stalled in the filter for any other state"], ["ctrl+k", "Jump to any torrent, category or tag by name"]]],
   ["select", "Most actions apply to the selection, or to the cursor row when nothing is selected.", [["space", "Add or remove the cursor row"], ["v", "Select a range from the last row you marked"], ["ctrl+a", "Select every torrent the filter shows"], ["esc", "Clear the selection, then the filter, then close"]]],
   ["select with the mouse", "In the table. The keys above do the same.", [["click □", "The □ at a row's start, under the pointer: add or remove the row"], ["shift+click", "Add the range from the cursor row"]]],
-  ["view", "What the window shows.", [["`", "Flip between the library and the seed console; with a selection, the console counts only it"], ["~", "qBittorrent's log, followed live"], ["i", "Show or hide the details panel"], ["|", "Pick and order the table's columns"]]],
+  ["view", "What the window shows.", [["`", "Flip between the library and the seed console; with a selection, the console counts only it"], ["~", "qBittorrent's log, followed live"], ["i", "Show or hide the details panel"], ["|", "Pick and order the table's columns"], ["b", "In space: group by folder, drive or tracker"], ["B", "In space: paint by state or by swarm health"]]],
   ["act on torrents", "On the selection, or the cursor row. Open folder and rename take the cursor row.", [["a", "Add a torrent: magnet, file or URL"], ["ctrl+n", "Make a torrent from a folder on the server: it seeds from where it is, or is saved for a private tracker"], ["enter", "Open the actions menu for the selection"], ["p P", "Stop or start · force start, skipping the queue"], ["e", "Retry an errored torrent"], ["d D", "Delete · delete with its files"], ["c R", "Recheck the data · reannounce to every tracker"], ["C t m L r", "Set category · tags · move… · limits; rename the cursor row"], ["M", "Move the folder picked in the rail, or the cursor torrent's"], ["[ ]", "Move up or down in the queue"], ["y Y n", "Copy the magnet · hash · name, one line per selected torrent"]]],
   ["app", "", [[":", "Find any command by name and run it (or ctrl+shift+p); each row teaches its key"], ["ctrl+s", "Switch server"], ["A", "Turtle or burst: turns off what is on, or the last one picked back on"], ["ctrl+f", "Search with your server's search plugins"], ["ctrl+b", "Fold or unfold the rail"], ["ctrl+.", "The omaseed menu"], [", ctrl+,", "Settings"], ["q", "Hide to the tray"], ["ctrl+q", "Quit"]]],
 ];
@@ -3500,25 +3571,11 @@ const staticMenu = kind => { const keep = L; L = { kind, i: -1 }; const h = menu
 (() => {
   // Space: the window's own map, drawn from the demo library into a box of its own
   const drawSpace = () => {
-    const el = R("repSpace"), rows = ROWS, tot = rows.reduce((a, r) => a + r.size, 0);
-    const small = rows.filter(r => r.size / tot < .01), big = rows.filter(r => r.size / tot >= .01), byF = {};
-    big.forEach(r => (byF[r.path] ||= []).push(r));
-    const folders = Object.entries(byF).map(([p, rs]) => ({ p, rs: rs.sort((a, b) => b.size - a.size), v: rs.reduce((a, r) => a + r.size, 0) })).sort((a, b) => b.v - a.v);
-    el.innerHTML = `<div class="w5 mini rspace"><div class="space"><div class="s1"><b>Where the space goes</b>${gb(tot)} in ${rows.length} torrents · by folder, then torrent</div>
-      <div class="s2"><span>/data/torrents · ${plural(ROWS.filter(r => r.path === "/data/torrents").length, "torrent", "torrents")} · ${gb(ROWS.filter(r => r.path === "/data/torrents").reduce((a, r) => a + r.size, 0))}</span><button type="button" tabindex="-1">move this folder…</button></div>
+    const el = R("repSpace"), rows = ROWS, tot = rows.reduce((a, r) => a + r.size, 0), small = rows.filter(r => r.size / tot < .01);
+    el.innerHTML = `<div class="w5 mini rspace"><div class="space"><div class="s1"><b>Where the space goes</b>${gb(tot)} in ${rows.length} torrents · ${spaceLine("tracker", "health", false)}</div>
+      <div class="s2"><span class="split">${splitWords(rows)}</span></div>
       <div class="map" id="repMap"></div><div class="under"><span>under 1 %:</span>${small.slice(0, 3).map(r => `<button type="button" tabindex="-1">${esc(r.name.length > 26 ? r.name.slice(0, 12) + "…" + r.name.slice(-12) : r.name)} · ${gb(r.size)}</button>`).join("")}${small.length > 3 ? `<span>… ${small.length - 3} more</span>` : ""}</div></div></div>`;
-    requestAnimationFrame(() => {
-      const m = $("repMap"); if (!m) return; const W = m.clientWidth, H = m.clientHeight, fr = [];
-      splitMap(folders, 0, 0, W, H, fr); let html = "";
-      for (const f of fr) {
-        const head = fr.length > 1 ? 17 : 0;
-        html += `<div class="fd" style="left:${f.x}px;top:${f.y}px;width:${f.w - 1}px;height:${f.h - 1}px">${head ? `<span>${esc(f.it.p)} · ${gb(f.it.v)}</span>` : ""}</div>`;
-        const ts = []; splitMap(f.it.rs.map(r => ({ r, v: r.size })), f.x + 1, f.y + head + 1, f.w - 3, f.h - head - 3, ts);
-        for (const t of ts) { const r = t.it.r, [, c] = glyph(r), w = words(r);
-          html += `<div class="tb" style="--st:var(${c});left:${t.x + 1}px;top:${t.y + 1}px;width:${Math.max(0, t.w - 2)}px;height:${Math.max(0, t.h - 2)}px" title="${esc(r.name)} · ${gb(r.size)}">${t.w >= 70 ? `<b>${esc(r.name)}</b>` : ""}${t.h >= 50 && t.w >= 70 ? `<span>${gb(r.size)} · ${esc(w.fact)}</span>` : ""}</div>`; }
-      }
-      m.innerHTML = html;
-    });
+    requestAnimationFrame(() => { const m = $("repMap"); if (m) m.innerHTML = spaceMap(rows, "tracker", "health", m.clientWidth, m.clientHeight, false); });
   };
   drawSpace();
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawSpace, 150); });
