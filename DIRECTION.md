@@ -37,7 +37,7 @@ Live at omaseed.app since 2026-10-13. Diogo reviews every change as a private ar
    said, `locate` points a torrent at files you moved yourself, skipped files that still take room.
 4. **Agents, as far as you let them:** `omaseed status`, `errors`, `log`, `moves` for any coding
    agent; the skill linked where agents look; Settings › General › Agents (Reads, Fixes, Moves,
-   Remove: off, ask, allow; moves and removes always ask); the window that asks you; plans,
+   Remove, Delete, Queueing: off, ask, allow; all but Reads and Fixes always ask); the window that asks you; plans,
    dry runs, "by an agent", add back for 30 days; deny rules for the agent's own settings. Skins
    an agent makes, checked under every theme. Pitched by its limits, not by the AI.
 5. **The seed console:** the history the engines don't keep, in `~/.local/share/omaseed/ledger/`.
@@ -60,6 +60,12 @@ Live at omaseed.app since 2026-10-13. Diogo reviews every change as a private ar
   open milestones and promises nothing more.
 - **Stars, installs, user counts.** None to show yet.
 
+## Decided (2026-12-08)
+
+- **"No file is deleted without asking you first"** replaces "no command deletes a file" in the
+  agents headline (Diogo): since v0.19.0 an agent may delete a torrent with its files, off by
+  default, ask at most, only the torrent's own files, refused while another torrent uses them.
+
 ## Decided (2026-11-25)
 
 - **The page leads with what sets omaseed apart, not with a tour of the window** (Diogo): the
@@ -70,7 +76,8 @@ Live at omaseed.app since 2026-10-13. Diogo reviews every change as a private ar
   "unlike X". The page says what omaseed does. Saying what an engine doesn't keep (qBittorrent
   keeps no upload history) explains a feature and is fine; naming other clients is not.
 - **Agents are pitched by their limits**: what an agent may do is off until you turn it on,
-  moves and removes always ask, no command deletes a file. Not "AI-powered".
+  moves, removes and deletes always ask, no file is deleted without asking. Not "AI-powered".
+  (Was "no command deletes a file" until v0.19.0 added Delete; changed 2026-12-08.)
 - **NTFS is said exactly**: omaseed knows that ntfs3, exFAT and FAT take a ticked file's whole
   size at once and acts on it. Never "NTFS support".
 - **Hero is engine-neutral.** "Powered by qBittorrent" alone is no longer true (v0.8.0).

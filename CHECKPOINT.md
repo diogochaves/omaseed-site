@@ -1,8 +1,13 @@
-# Checkpoint (2026-11-25)
+# Checkpoint (2026-12-08)
 
 Where the work stopped and what comes next. Replace this file as the work moves on.
 
 ## Done
+- **The text caught up with v0.29.0** (2026-12-08, draft version 3): the agents headline says "no
+  file is deleted without asking you first" (DIRECTION, Decided 2026-12-08), six agent lines
+  (Delete and Queueing added to the settings replica, in the app's words), the pill and the
+  changelog on layouts (one entry for v0.27.0 to v0.29.0), the roadmap down to #175 and Beyond
+  Omarchy.
 - **The v0.17.1 site is on main and live** (approved and pushed 2026-11-25, `e97d0c9`). Draft:
   <https://claude.ai/artifact/6u89JRdz1zsK2ikEdKc847>, version 2; source `site/omaseed.html` in the
   working tree. It follows DIRECTION's "Decided (2026-11-25)": the page leads with what sets omaseed
@@ -17,6 +22,11 @@ Where the work stopped and what comes next. Replace this file as the work moves 
   comparisons (DIRECTION). Checked in an omabox at 1920 and 412 px wide.
 
 ## Next (in this order)
+0. The v0.18 to v0.29 features not yet on the page: Space by folder, drive or tracker with the
+   swarm-health strip and paint (`b`, `B`, `seeds:`) in the mock; layouts in the Omarchy
+   section; a move that uses a copy already there, no-room refusals; the busy hard disk word;
+   the add sheet card (a program inside, the guessed category); Transmission imports (hybrids,
+   `.part` names); `omaseed space` and `files` for agents; backups with skins and layouts.
 1. At each release: the pill's words, the changelog entry (replace it on a new minor, with its
    heading "New in v0.X."), and the Roadmap by hand.
 2. Memory and CPU figures, measured in an omabox on the :8081 playground; `/install` and

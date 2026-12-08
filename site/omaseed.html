@@ -1141,7 +1141,7 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
 
 <main id="top">
   <section class="wrap hero">
-    <a class="news" href="#agents"><b>NEW</b><span>v<span class="ver">0.17.1</span>: your coding agent can fix your library, as far as you let it</span></a>
+    <a class="news" href="#new"><b>NEW</b><span>v<span class="ver">0.29.0</span>: your own layout, the rail on the right, the status line on top</span></a>
     <h1>Torrents, finally at home on Omarchy.</h1>
     <p class="lead">A native client for qBittorrent, Transmission or Deluge, on this PC or a NAS. Your theme, your keys, your drives, your agent.</p>
     <div class="cta">
@@ -1249,17 +1249,17 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
   <section class="wrap sec" id="agents">
     <div class="head">
       <p class="tag">Agents</p>
-      <h2 class="two">Your coding agent can look after your torrents, as far as you let it. <span>Ask Claude Code, Codex, pi or Gemini why a download stopped, and it asks omaseed. Nothing that changes a torrent runs until you allow it, and no command deletes a file.</span></h2>
+      <h2 class="two">Your coding agent can look after your torrents, as far as you let it. <span>Ask Claude Code, Codex, pi or Gemini why a download stopped, and it asks omaseed. Nothing that changes a torrent runs until you allow it, and no file is deleted without asking you first.</span></h2>
     </div>
     <div class="slices">
       <article class="slice half"><header><h3>It reads what the window says</h3><p><code>omaseed status</code>, <code>errors</code>, <code>log</code> and <code>moves</code> ask the running omaseed, in the window's words or as JSON. They keep logins, API keys and passkeys out.</p></header><div class="rep plain k" id="repTerm"></div></article>
-      <article class="slice half"><header><h3>You decide what it may do</h3><p>Settings › General › Agents has four lines. Reads, on or off. Fixes, retry, start here, recheck, reannounce, pause, resume, dismiss and locate: off, ask or allow. Moves and Remove: off or ask, never more.</p></header><div class="rep k" id="repGate"></div></article>
+      <article class="slice half"><header><h3>You decide what it may do</h3><p>Settings › General › Agents has six lines. Reads, on or off. Fixes, retry, start here, stop, start, the queue's order, recheck, reannounce, pause, resume, dismiss and locate: off, ask or allow. Moves, Remove, Delete and Queueing: off or ask, never more.</p></header><div class="rep k" id="repGate"></div></article>
       <article class="slice"><header><h3>One window asks you</h3><p>When a line says ask, omaseed opens a window of its own with what the agent wants to do, to what and where. A plan comes as one window: each torrent ticked, so you can untick some. Esc refuses, and nothing happens if nobody answers in 2 minutes.</p></header><div class="rep k" id="repAsk"></div></article>
     </div>
     <div class="blocks">
       <div><h3>Checked as a whole, dry-run first</h3><p>A plan is checked before anything runs: one refused line runs nothing. <code>--dry-run</code> makes every check and does nothing.</p></div>
       <div><h3>It says who did it</h3><p>What an agent did ends in "by an agent" on the strip and in the torrent's story, and the journal names the agent.</p></div>
-      <div><h3>A remove can come back</h3><p>Remove takes off the list a torrent whose files are gone, never its files, and keeps it for 30 days. Add back puts it back, stopped, at its old place.</p></div>
+      <div><h3>A remove comes back, a delete asks</h3><p>Remove takes off the list a torrent whose files are gone, never its files, and keeps it 30 days for add back. A delete says how much goes for good, takes only the torrent's own files, and is refused while another torrent still uses them.</p></div>
       <div><h3>A skill your agent finds</h3><p><code>omaseed skill link</code> puts omaseed's guide where agents look for skills, so one started anywhere loads it when you ask about a download.</p></div>
       <div><h3>Your agent's settings are the wall</h3><p><code>omaseed help agents</code> prints deny rules for your agent's own settings, filled in with your server's address, so the agent stays out of the server itself.</p></div>
       <div><h3>Skins it makes for you</h3><p>"Make omaseed warmer, and rounder": a skin is a <code>skin.json</code> of shapes, fonts and densities in your theme's colours. <code>omaseed check</code> shows it on invented torrents first.</p></div>
@@ -1403,19 +1403,19 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
   <section class="wrap sec" id="new">
     <div class="head">
       <p class="tag">New in omaseed</p>
-      <h2 class="two">New in v0.17. <span>Every release is dated in the full changelog.</span></h2>
+      <h2 class="two">New in v0.27 to v0.29. <span>Every release is dated in the full changelog.</span></h2>
     </div>
     <div class="rel">
       <article>
-        <div class="when"><a href="https://github.com/diogochaves/omaseed/releases/tag/v0.17.4"><b>v0.17.0–0.17.4</b></a><span class="lbl">22–26 Nov 2026</span></div>
+        <div class="when"><a href="https://github.com/diogochaves/omaseed/releases/tag/v0.29.0"><b>v0.27.0–0.29.0</b></a><span class="lbl">8 Dec 2026</span></div>
         <div>
-          <h3>Agents may act, as far as you let them</h3>
+          <h3>Your own layout</h3>
           <ul>
-            <li><b>Four lines in Settings › General › Agents:</b> Reads (on or off), Fixes (off, ask or allow), Moves and Remove (off or ask). Everything that acts is off until you turn it on.</li>
-            <li><b><code>omaseed do</code></b> runs a fix the window offers, through the running omaseed: <code>--list</code> says what is allowed now, <code>--dry-run</code> checks and does nothing, <code>--plan FILE</code> checks a whole list first and asks once.</li>
-            <li><b>One window asks you</b>, with what, to what and where. Moves and removes always ask; esc refuses; nothing happens if nobody answers in 2 minutes.</li>
-            <li><b>Locate</b> points a torrent whose files are missing at the folder you moved them to, after checking every file is there at its size. <b>Remove</b> never touches files and keeps the torrent 30 days for <b>add back</b>.</li>
-            <li><b>A plan reports itself once</b>, and a torrent on a drive that isn't mounted says so: plug it in, then recheck.</li>
+            <li><b>Where things sit is a layout of its own</b>, apart from the skin: the library's display, the rows' groups and their order, the table's columns and widths, the rail's groups, the details' tabs, place and size, the seed console's blocks and the add window's columns.</li>
+            <li><b>Your first change saves it as <code>mine</code>.</b> Settings › Appearance › Arrangement, a column dragged or a grip writes <code>~/.config/omaseed/layouts/mine/layout.json</code>, and the window redraws at once. The window as it comes stays the built-in <b>omarchy</b>.</li>
+            <li><b>The rail on the right, the status line on top</b>: two new choices in Arrangement. With the rail on the right, <kbd>h</kbd> and <kbd>l</kbd> move across in the order things are drawn.</li>
+            <li><b>For you and your agent:</b> <code>omaseed layout list</code>, <code>clone</code> and <code>use</code>, and <code>omaseed check --layout NAME</code>, a picture of the real window in that layout on invented torrents.</li>
+            <li><b>Backups hold your skins and layouts</b>, and a restore brings them back without writing over one you already have.</li>
           </ul>
         </div>
       </article>
@@ -1434,12 +1434,9 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
       <article>
         <div class="when"><b>Being drawn</b><span class="st">design first</span></div>
         <h3>Next on the drawing board</h3>
-        <p>Each of these gets a design of its own before anything is built, so none has a version or a date yet.</p>
+        <p>It gets a design of its own before anything is built, so it has no version or date yet. Layouts, the frame's new places and the add sheet's additions, drawn here before, shipped in v0.24 to v0.28.</p>
         <ul>
-          <li><a href="https://github.com/diogochaves/omaseed/issues/288"><b>Layouts.</b></a> You, or your agent, arrange the blocks omaseed already has: which ones the rows show and in what order, the table's columns, where the rail and the details sit. Data, like a skin, checked by <code>omaseed check</code>.</li>
-          <li><a href="https://github.com/diogochaves/omaseed/issues/289"><b>New places for the frame.</b></a> The rail on the right, the status line on top.</li>
           <li><a href="https://github.com/diogochaves/omaseed/issues/175"><b>Long moves off a hard disk.</b></a> Pause the drive's other torrents while a move runs, and start exactly those again when it ends, fails or is cancelled.</li>
-          <li><a href="https://github.com/diogochaves/omaseed/issues/172"><b>The add sheet, further.</b></a> The category guessed from your own past choices, a guess at when it will be ready, and a warning when a torrent that says it's a film carries a program.</li>
         </ul>
       </article>
       <article class="planned">
@@ -3570,11 +3567,13 @@ const staticMenu = kind => { const keep = L; L = { kind, i: -1 }; const h = menu
 <span class="g">✓</span> 2 locates, 1 move · every check passed · nothing done</pre></div>`;
   const lv = (on, opts) => `<div class="chips">${opts.map(o => `<span class="chip${o === on ? " on" : ""}">${o}</span>`).join("")}</div>`;
   R("repGate").innerHTML = `<div class="k-sheet kgate" style="max-width:560px;border-color:var(--hairline)">
-    <div class="srow head"><span class="ic">◈</span><div class="tx"><b>Agents</b><span>Agents can read your library and do what the lines below allow. Deleting files, renaming and settings stay yours.</span><span class="ok">Skill · linked for Claude Code and Codex.</span></div></div>
+    <div class="srow head"><span class="ic">◈</span><div class="tx"><b>Agents</b><span>Agents can read your library and do what the lines below allow. Renaming and settings stay yours.</span><span class="ok">Skill · linked for Claude Code and Codex.</span></div></div>
     <div class="srow"><span class="ic">·</span><div class="tx"><b>Reads</b><span>status, errors, log, moves. Off: every word says no.</span></div>${lv("on", ["off", "on"])}</div>
     <div class="srow"><span class="ic">·</span><div class="tx"><b>Fixes</b><span>retry, start-here, recheck, reannounce, pause, resume, dismiss, locate</span></div>${lv("ask", ["off", "ask", "allow"])}</div>
     <div class="srow"><span class="ic">·</span><div class="tx"><b>Moves</b><span>move to a folder, move back. Never without asking.</span></div>${lv("ask", ["off", "ask"])}</div>
-    <div class="srow"><span class="ic">·</span><div class="tx"><b>Remove</b><span>a torrent whose files are gone; never its files. Never without asking.</span></div>${lv("off", ["off", "ask"])}</div></div>`;
+    <div class="srow"><span class="ic">·</span><div class="tx"><b>Remove</b><span>a torrent whose files are gone; never its files. Never without asking.</span></div>${lv("off", ["off", "ask"])}</div>
+    <div class="srow"><span class="ic">·</span><div class="tx"><b>Delete</b><span>a torrent and its files, for good; refused while another torrent uses them. Never without asking.</span></div>${lv("off", ["off", "ask"])}</div>
+    <div class="srow"><span class="ic">·</span><div class="tx"><b>Queueing</b><span>qBittorrent's queueing on or off and how many at a time; no other setting. Never without asking.</span></div>${lv("off", ["off", "ask"])}</div></div>`;
   const tick = new Set([0, 1, 2]);
   const drawAsk = () => R("repAsk").innerHTML = `<div class="k-sheet kask" style="max-width:620px"><div class="k-hd"><div><b>An agent asks to run a plan</b><span class="s">omaseed do --plan</span></div><span class="k-esc">esc</span></div>
     <div class="grp"><div class="gh"><b>Locate 2 → /mnt/media/films</b><span>${[0, 1].filter(i => tick.has(i)).length} ticked</span></div>
