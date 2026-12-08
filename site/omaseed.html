@@ -997,60 +997,94 @@ kbd { font-size: .78em; color: var(--fg-bright); border: 1px solid var(--border)
 .k-fp { border: 1px solid var(--hairline); background: var(--fill); padding: 8px 10px; font-size: 11px; color: var(--fg-bright); display: grid; gap: 2px; overflow-wrap: anywhere; }
 @media (max-width: 640px) { .k-set { grid-template-columns: minmax(0, 1fr); } .k-set nav { display: none; } .k-two, .k-three { grid-template-columns: minmax(0, 1fr); } .k-togs { grid-template-columns: minmax(0, 1fr); } .k-dl > div { grid-template-columns: 12px minmax(0, 1fr) 58px; } .k-dl .a, .k-dl .lib { display: none; } }
 
-/* the bar widget and its popup (docs/19, plugin/) */
+/* the bar widget and its popup (C67, board 74; plugin/) */
 .barw { display: grid; gap: 14px; width: 100%; max-width: 460px; justify-items: end; }
 .obar { width: 100%; height: 30px; display: flex; align-items: center; gap: 14px; padding: 0 12px; background: var(--bg); border: 1px solid var(--hairline); font-size: 11.5px; color: var(--fg); }
 .obar .ws { display: flex; gap: 10px; color: var(--fg-dark); } .obar .ws b { color: var(--fg-bright); font-weight: 500; }
 .obar .clk { margin: 0 auto; color: var(--fg-bright); }
 .obar .me { display: flex !important; align-items: center; gap: 8px; padding: 0 6px !important; height: 30px; position: relative; }
 .obar .me.open::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); }
-.obar .me .sp { font-size: 11px; white-space: nowrap; } .obar .me .sp.alt { color: var(--yellow); }
+.obar .me .sp { font-size: 11px; white-space: nowrap; } .obar .me .sp.t { color: var(--yellow); } .obar .me .sp.b { color: var(--green); }
+.obar .me .slot { position: relative; display: block; }
+.obar .me .badge { position: absolute; top: -6px; right: -9px; min-width: 13px; height: 13px; padding: 0 3px; font: 700 9.5px/13px var(--mono); text-align: center; color: var(--bg); background: var(--red); }
+.obar .me .badge.ask { background: var(--accent); }
 .mk3 { display: block; overflow: visible; }
 .mk3 .a { fill: color-mix(in srgb, var(--fg) 30%, transparent); }
 .mk3 .a.dn { fill: var(--blue); } .mk3 .a.up { fill: var(--green); }
-.mk3 .q { fill: var(--fg); } .mk3 .q.alt { fill: var(--yellow); } .mk3 .q.err { fill: var(--red); }
+.mk3 .q { fill: var(--fg); stroke: none; } .mk3 .q.t { fill: none; stroke: var(--yellow); } .mk3 .q.b { fill: none; stroke: var(--green); } .mk3 .q.err { fill: var(--red); } .mk3 .q.down { fill: none; stroke: var(--red); }
 .states { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
-.pop { width: 100%; background: var(--bg); border: 1px solid var(--accent); }
-.pop .hd { display: flex; gap: 12px; align-items: center; padding: 14px 14px 12px; }
-.pop .hd .t { display: grid; gap: 2px; } .pop .hd .t b { font-size: 13px; color: var(--fg-bright); } .pop .hd .t b::after { content: " ↗"; color: var(--fg-dark); font-weight: 400; font-size: 11px; }
-.pop .hd .t span { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-dark); display: flex; gap: 6px; align-items: center; }
-.pop .hd .t span i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.pop .ib { margin-left: auto; display: flex; gap: 6px; }
-.pop .ib > * { width: 26px; height: 26px; border: 1px solid var(--border) !important; display: grid !important; place-items: center; color: var(--fg); font-size: 12px; }
-.pop .ib .alt.on { border-color: var(--yellow) !important; color: var(--yellow); }
-.pop .sepl { height: 1px; background: var(--hairline); margin: 0 14px; }
-.pop .blk { padding: 12px 14px; display: grid; gap: 8px; }
-.pop .speeds { display: flex; gap: 28px; }
-.pop .stat { display: grid; } .pop .stat b { font-size: 17px; font-weight: 500; color: var(--fg-bright); white-space: nowrap; }
-.pop .stat b i { font-style: normal; margin-right: 6px; } .pop .stat b.alt, .pop .stat b.alt i { color: var(--yellow) !important; }
-.pop .stat span { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-dark); }
-.pop .altl { font-size: 11px; color: var(--yellow); }
-.pop .spark { width: 100%; height: 40px; display: block; }
-.pop .spark .ar { fill: color-mix(in srgb, var(--green) 18%, transparent); } .pop .spark .ln { fill: none; stroke: var(--green); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.pop .scap { display: flex; justify-content: space-between; font-size: 10px; color: var(--fg-dark); }
-.pop .sec2 { border-top: 1px solid var(--hairline); }
-.pop .sh { display: flex !important; gap: 8px; align-items: baseline; width: 100%; padding: 9px 14px !important; text-align: left; }
-.pop .sh .c { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-dark); flex: none; }
-.pop .sh .sum { flex: 1; font-size: 11px; color: var(--fg-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pop .sec2:not(.folded) .sum { visibility: hidden; }
-.pop .sh .ch { color: var(--fg-dark); font-size: 10px; } .pop .sec2.folded .ch { transform: rotate(-90deg); }
-.pop .sb { padding: 0 14px 12px; display: grid; gap: 8px; } .pop .sec2.folded .sb { display: none; }
-.pop .src { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 11.5px; }
-.pop .src .ck { width: 12px; height: 12px; border: 1px solid var(--border); } .pop .src .ck.on { background: var(--accent); border-color: var(--accent); }
-.pop .src span:nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pop .src .o { color: var(--fg-dark); font-size: 10.5px; } .pop .src .o.dup { color: var(--red); }
-.pop .note { font-size: 10.5px; color: var(--fg-dark); }
-.pop .row2 { display: grid; gap: 4px; font-size: 11.5px; }
-.pop .row2 .tp { display: flex; justify-content: space-between; gap: 10px; } .pop .row2 .tp span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pop .row2 .tp span:last-child { color: var(--fg-dark); white-space: nowrap; }
-.pop .row2 .pg { height: 2px; background: var(--hairline); } .pop .row2 .pg i { display: block; height: 2px; background: var(--blue); }
-.pop .row2.alt .pg i { background: var(--yellow); }
-.pop .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; align-items: end; height: 40px; }
-.pop .week i { background: color-mix(in srgb, var(--fg) 20%, transparent); display: block; } .pop .week i.today { background: var(--green); }
-.pop .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; font-size: 9.5px; color: var(--fg-dark); text-align: center; }
-.pop .feed { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 1px 8px; font-size: 11.5px; }
-.pop .feed .g { color: var(--green); } .pop .feed .m { grid-column: 2; font-size: 10.5px; color: var(--fg-dark); }
-.pop .feed .bd { font-size: 10px; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); padding: 0 5px; margin-left: 6px; }
-.pop .ft { padding: 9px 14px 11px; font-size: 10px; color: var(--fg-dark); border-top: 1px solid var(--hairline); line-height: 1.7; } .pop .ft b { color: var(--fg); font-weight: 500; }
+.pop { --lbl: var(--mono); --val: var(--mono); width: 100%; background: var(--bg); border: 1px solid var(--accent); font: 400 12px/1.45 var(--val); color: var(--fg); }
+.pop button { font: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: pointer; padding: 0; }
+.pop .hd { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 14px 14px 8px; }
+.pop .ttl { font-size: 13.5px; font-weight: 600; color: var(--fg-bright); }
+.pop .srv { font-size: 11px; color: var(--fg-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pop .srv i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 6px; vertical-align: 1px; } .pop .srv i.down { background: var(--red); }
+.pop .btns { display: flex; gap: 6px; }
+.pop .btns button { width: 26px; height: 26px; border: 1px solid var(--hairline); display: grid; place-items: center; color: var(--fg-dark); font-size: 13px; text-align: center; }
+.pop .btns button:hover, .pop .btns button.on { border-color: var(--accent); color: var(--fg-bright); }
+.pop .band { margin: 4px 12px 6px; padding: 8px 10px; border-left: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); font-size: 11.5px; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 8px; align-items: start; width: calc(100% - 24px); }
+.pop .band.red { border-color: var(--red); background: color-mix(in srgb, var(--red) 5%, transparent); }
+.pop .band .mk { color: var(--accent); } .pop .band.red .mk { color: var(--red); }
+.pop .band b { color: var(--fg-bright); font-weight: 500; } .pop .band .dim { color: var(--fg-dark); }
+.pop .band .go { color: var(--accent); white-space: nowrap; font-size: 11px; }
+.pop .fh { display: flex; gap: 8px; align-items: baseline; width: 100%; padding: 9px 14px 5px; border-top: 1px solid var(--hairline); }
+.pop .fh .c { font: 500 10px var(--lbl); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-dark); flex: none; }
+.pop .fh .c.red { color: var(--red); } .pop .fh .c .n { color: var(--fg); margin-left: 6px; }
+.pop .fh .sum { flex: 1; min-width: 0; font-size: 11px; color: var(--fg-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pop .fh .sum .t { color: var(--yellow); } .pop .fh .sum .b { color: var(--green); } .pop .fh .sum b { color: var(--fg); font-weight: 400; }
+.pop .fh .ch { flex: none; width: 0; height: 0; margin-left: auto; align-self: center; border: 4px solid transparent; border-top: 5px solid var(--fg-dark); border-bottom: 0; } .pop .fh.folded .ch { transform: rotate(-90deg); }
+.pop .fh:hover .c { color: var(--fg); }
+.pop .spd { padding: 2px 14px 12px; display: grid; gap: 8px; }
+.pop .now { display: flex; gap: 20px; align-items: baseline; } .pop .now .v { font-size: 16px; } .pop .now .v.dn { color: var(--blue); } .pop .now .v.up { color: var(--green); } .pop .now .v.held { color: var(--yellow); }
+.pop .now .u { font-size: 10.5px; color: var(--fg-dark); margin-left: 4px; }
+.pop .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--hairline); }
+.pop .seg button { border-right: 1px solid var(--hairline); padding: 6px 9px; display: grid; gap: 1px; }
+.pop .seg button:last-child { border-right: 0; } .pop .seg button:hover { background: var(--fill); }
+.pop .seg .nm { font-size: 12.5px; color: var(--fg-bright); } .pop .seg .lim { font-size: 10.5px; color: var(--fg-dark); white-space: nowrap; }
+.pop .seg button.on { background: var(--fill); box-shadow: inset 0 -2px 0 var(--fg-bright); }
+.pop .seg button.on.t { background: color-mix(in srgb, var(--yellow) 16%, transparent); box-shadow: inset 0 -2px 0 var(--yellow); } .pop .seg button.on.t .nm { color: var(--yellow); }
+.pop .seg button.on.b { background: color-mix(in srgb, var(--green) 16%, transparent); box-shadow: inset 0 -2px 0 var(--green); } .pop .seg button.on.b .nm { color: var(--green); }
+.pop .lens { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 11px; color: var(--fg-dark); }
+.pop .lens button { border: 1px solid var(--hairline); padding: 1px 8px; color: var(--fg); font-size: 11px; }
+.pop .lens button.on { border-color: var(--green); color: var(--green); background: color-mix(in srgb, var(--green) 8%, transparent); }
+.pop .end, .pop .sent { font-size: 11.5px; color: var(--fg-dark); } .pop .end b { color: var(--fg); font-weight: 500; } .pop .end .t { color: var(--yellow); } .pop .end .b { color: var(--green); }
+.pop .menu { padding: 0 10px 6px; display: grid; }
+.pop .mrow { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 5px 4px; font-size: 12.5px; min-height: 30px; }
+.pop .mrow:hover, .pop .row:hover { background: var(--fill); }
+.pop .mrow .gl { color: var(--fg-dark); text-align: center; } .pop .mrow .lb { color: var(--fg-bright); }
+.pop .mrow .dt { color: var(--fg-dark); font-size: 11px; white-space: nowrap; } .pop .mrow .dt.a { color: var(--accent); } .pop .mrow .k { margin-left: 8px; color: var(--fg-dark); font-size: 10.5px; }
+.pop .grp { padding: 0 10px 6px; display: grid; }
+.pop .row { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 2px 8px; padding: 6px 4px; border-bottom: 1px solid var(--hairline); width: 100%; }
+.pop .row:last-child { border-bottom: 0; }
+.pop .row .g { color: var(--fg-dark); padding-top: 1px; } .pop .row .g.r { color: var(--red); } .pop .row .g.bl { color: var(--blue); } .pop .row .g.gr { color: var(--green); }
+.pop .row .nm { color: var(--fg-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pop .row .nm .meta { color: var(--fg-dark); font-size: 11px; margin-left: 6px; }
+.pop .row .sn { grid-column: 2; color: var(--fg-dark); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pop .row .fx { grid-column: 3; grid-row: 1 / span 2; text-align: right; align-self: center; }
+.pop .row .fx .f { display: block; font-size: 12.5px; color: var(--fg-bright); line-height: 1.2; } .pop .row .fx .f.r { color: var(--red); }
+.pop .row .fx .c { font: 500 9.5px var(--lbl); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-dark); }
+.pop .row .bar { grid-column: 2; height: 3px; background: var(--fill); margin-top: 2px; } .pop .row .bar i { display: block; height: 100%; background: var(--blue); } .pop .row .bar i.t { background: var(--yellow); }
+.pop .calm { padding: 2px 14px 10px; font-size: 11.5px; color: var(--fg-dark); }
+.pop .dead { padding: 22px 16px; display: grid; gap: 8px; justify-items: start; font-size: 12px; } .pop .dead .dim { color: var(--fg-dark); font-size: 11px; }
+.pop .dead button { border: 1px solid var(--accent); color: var(--accent); padding: 2px 10px; }
+.pop .opts { padding: 4px 14px 12px; display: grid; gap: 2px; }
+.pop .opt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 6px 0; border-bottom: 1px solid var(--hairline); width: 100%; }
+.pop .opt b { font-weight: 400; color: var(--fg-bright); } .pop .opt span { grid-column: 1; font-size: 11px; color: var(--fg-dark); }
+.pop .opt .v { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 11px; color: var(--fg-dark); border: 1px solid var(--hairline); padding: 0 8px; } .pop .opt .v.on { color: var(--accent); border-color: var(--accent); }
+.pop .ft { display: flex; justify-content: space-between; gap: 10px; padding: 8px 14px 10px; border-top: 1px solid var(--hairline); font-size: 11px; }
+.pop .ft button { color: var(--fg-dark); border: 1px solid var(--hairline); padding: 1px 9px; } .pop .ft button:hover, .pop .ft button.on { color: var(--fg); border-color: var(--border); }
+.pop .keys { display: flex; flex-wrap: wrap; gap: 3px 12px; padding: 0 14px 12px; font-size: 10.5px; color: var(--fg-dark); }
+.pop .keys b { color: var(--fg); font-weight: 400; }
+.pop .tried { padding: 0 14px 10px; font-size: 11px; color: var(--accent); }
+.pop.dim .spd, .pop.dim .menu { opacity: .45; pointer-events: none; }
+/* the popup in the Console skin, drawn from its skin.json (C67 WT9) */
+.pop.console { --lbl: "Chakra Petch", var(--sans); --val: "Share Tech Mono", var(--mono); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
+.pop.console .ttl, .pop.console .seg .nm, .pop.console .mrow .lb, .pop.console .row .nm, .pop.console .ft button, .pop.console .dead button, .pop.console .band b { font-family: var(--lbl); text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+.pop.console .ttl { letter-spacing: .22em; font-weight: 700; } .pop.console .row .nm { letter-spacing: .05em; }
+.pop.console .fh .c { letter-spacing: .18em; font-weight: 600; }
+.pop.console .fh .c::before { content: ""; display: inline-block; width: 3px; height: 10px; background: var(--fg-dark); margin-right: 8px; vertical-align: -1px; } .pop.console .fh .c.red::before { background: var(--red); }
+.pop.console .seg { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
+.pop.console .jp { font-family: "Noto Sans JP", sans-serif; color: var(--aa-cyan, var(--cyan)); letter-spacing: 0; text-transform: none; font-weight: 400; margin-left: 7px; font-size: .92em; }
+.pop:not(.console) .jp { display: none; }
 
 /* notifications and the help sheet */
 .notes { display: grid; gap: 10px; width: 100%; max-width: 400px; }
@@ -1167,7 +1201,7 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
 
 <main id="top">
   <section class="wrap hero">
-    <a class="news" href="#new"><b>NEW</b><span>v<span class="ver">0.29.0</span>: your own layout, the rail on the right, the status line on top</span></a>
+    <a class="news" href="#new"><b>NEW</b><span>v<span class="ver">0.30.0</span>: the bar widget is omaseed's menu under the mouse</span></a>
     <h1>Torrents, finally at home on Omarchy.</h1>
     <p class="lead">A native client for qBittorrent, Transmission or Deluge, on this PC or a NAS. Your theme, your keys, your drives, your agent.</p>
     <div class="cta">
@@ -1352,7 +1386,7 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
       <h2 class="two">It looks like the rest of your desktop. <span>omaseed reads your Omarchy theme and repaints the moment it changes. Pick a theme under the window above and this page does the same.</span></h2>
     </div>
     <div class="slices">
-      <article class="slice wide"><header><h3>In your bar</h3><p>The mark in the bar is the readout: the down arrow lights while downloading, the up arrow while seeding, the square says how the server is. Click it for the popup.</p></header>
+      <article class="slice wide"><header><h3>omaseed's menu, in your bar</h3><p>Click the mark: Normal, Turtle or Burst in one click, with when it ends; then Pause, Add, Search and Settings, as in Trigger › Torrents; then what is arriving, what landed today, and what needs you, only while anything does. A count on the mark says something needs you, <kbd>?</kbd> that an agent asks. Drawn in omaseed's skin. Try both here: the mode is the window's.</p></header>
         <div class="rep k" id="repBar"></div></article>
       <article class="slice narrow"><header><h3>Speaks up when it matters</h3><p>A finished download, a server that went away and came back, a disk filling up.</p></header>
         <div class="rep k" id="repNotes"></div></article>
@@ -1381,7 +1415,7 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
     <div class="cards">
       <article class="card"><div class="thumb rep k" id="repSearch" aria-hidden="true"></div><div class="tx"><h3>Search through your own server</h3><p>omaseed asks the search plugins you installed on your qBittorrent, folds the copies of a torrent into one row, and says which you already have. It names, ships and scrapes no site.</p></div></article>
       <article class="card"><div class="thumb rep k" id="repCrAny" aria-hidden="true"></div><div class="tx"><h3>Make a torrent from a folder</h3><p>For anyone, it seeds at once from where the files are. For a private tracker, it is saved for the upload, and your passkey is only ever shown as dots.</p></div></article>
-      <article class="card"><div class="thumb rep k" id="repAlt" aria-hidden="true"></div><div class="tx"><h3>Turtle and burst</h3><p>Two speed presets from the status line: turtle slows it down, burst opens it up for 30 min, an hour, or until you stop it, then turtle comes back.</p></div></article>
+      <article class="card"><div class="thumb rep k" id="repAlt" aria-hidden="true"></div><div class="tx"><h3>Turtle and burst</h3><p>Two speed presets from the status line or the bar widget: turtle slows it down, burst opens it up for 30 min, an hour, or until you stop it, then turtle comes back.</p></div></article>
       <article class="card"><div class="thumb rep k" id="repMatch" aria-hidden="true"></div><div class="tx"><h3>The add sheet knows your library</h3><p>A torrent you already have caught before it is added twice, the same files on disk found so it seeds without downloading, the category guessed from your torrents from that tracker, and a program inside a film's torrent called out.</p></div></article>
       <article class="card"><div class="thumb rep k" id="repLast" aria-hidden="true"></div><div class="tx"><h3>It asks before it costs you a seed</h3><p>Deleting files another torrent still seeds, or the last copy anyone has, gets a question first, with "stop instead".</p></div></article>
       <article class="card"><div class="thumb rep k" id="repErr" aria-hidden="true"></div><div class="tx"><h3>Why it errored</h3><p>The reason from the engine's log, in plain words, on the torrent, with the keys that fix it. A move the engine accepted and then couldn't do says so too.</p></div></article>
@@ -1434,19 +1468,19 @@ footer small { flex-basis: 100%; font-size: 13px; color: var(--fg-dark); }
   <section class="wrap sec" id="new">
     <div class="head">
       <p class="tag">New in omaseed</p>
-      <h2 class="two">New in v0.27 to v0.29. <span>Every release is dated in the full changelog.</span></h2>
+      <h2 class="two">New in v0.30. <span>Every release is dated in the full changelog.</span></h2>
     </div>
     <div class="rel">
       <article>
-        <div class="when"><a href="https://github.com/diogochaves/omaseed/releases/tag/v0.29.0"><b>v0.27.0–0.29.0</b></a><span class="lbl">8 Dec 2026</span></div>
+        <div class="when"><a href="https://github.com/diogochaves/omaseed/releases/tag/v0.30.0"><b>v0.30.0</b></a><span class="lbl">8 Dec 2026</span></div>
         <div>
-          <h3>Your own layout</h3>
+          <h3>The bar widget is omaseed's menu under the mouse</h3>
           <ul>
-            <li><b>Where things sit is a layout of its own</b>, apart from the skin: the library's display, the rows' groups and their order, the table's columns and widths, the rail's groups, the details' tabs, place and size, the seed console's blocks and the add window's columns.</li>
-            <li><b>Your first change saves it as <code>mine</code>.</b> Settings › Appearance › Arrangement, a column dragged or a grip writes <code>~/.config/omaseed/layouts/mine/layout.json</code>, and the window redraws at once. The window as it comes stays the built-in <b>omarchy</b>.</li>
-            <li><b>The rail on the right, the status line on top</b>: two new choices in Arrangement. With the rail on the right, <kbd>h</kbd> and <kbd>l</kbd> move across in the order things are drawn.</li>
-            <li><b>For you and your agent:</b> <code>omaseed layout list</code>, <code>clone</code> and <code>use</code>, and <code>omaseed check --layout NAME</code>, a picture of the real window in that layout on invented torrents.</li>
-            <li><b>Backups hold your skins and layouts</b>, and a restore brings them back without writing over one you already have.</li>
+            <li><b>Normal · Turtle · Burst first</b>, each with its limits, the one in force lit, and a line saying when it ends and who chose it ("turtle until 07:00 · by the schedule"). One click switches; Burst starts at once for your usual length, and while it runs, 30 min · 1 h · until I stop it move its end. <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> from the keyboard; the middle click still flips the last pick.</li>
+            <li><b>The rows of Trigger › Torrents</b> under it: Pause or Resume Torrents, Add Torrent (naming today's <code>.torrent</code> files or a magnet on the clipboard), Search Torrents, Settings.</li>
+            <li><b>What is arriving, what landed today, and what needs you</b>, only while anything does. An agent's waiting ask is a band that brings its window forward. The mark shows a count while something needs you, and <kbd>?</kbd> while an agent asks.</li>
+            <li><b>Every block folds</b> from its header and keeps a one-line summary; the widget remembers what you folded. The keys hide until you ask (<kbd>?</kbd>), the widget's settings are a gear, and the popup is drawn in omaseed's own skin, Console included.</li>
+            <li><b>For scripts:</b> the status file is schema v3 (<code>plugin/STATUS.md</code>), and <code>PickAltSpeedFor</code> is new on the Status bus.</li>
           </ul>
         </div>
       </article>
@@ -2959,7 +2993,9 @@ function render() {
   $("list").hidden = !lib; $("seedView").hidden = S.face !== "seed"; $("logView").hidden = S.face !== "log"; $("searchView").hidden = S.face !== "search";
   rail(); tbar(); foot(); details(); floating(); band(); cband();
   lib ? list() : S.face === "seed" ? seedView() : S.face === "log" ? logView() : searchView();
+  drawBarHook();
 }
+var drawBarHook = () => {};
 // typing in a field redraws everything but the field
 function renderKeep() { rail(); hero(false); details(); floating(); if (S.face === "lib") list(); }
 function face(f) { S.face = f; tried(f === "lib" ? "" : f); if (f !== "lib") S.sel.clear(); render(); if (f === "log") logFollow(); if (f === "search") $("sq")?.focus({ preventScroll: true }); }
@@ -3392,62 +3428,97 @@ R("repCert").innerHTML = `<div class="k-sheet narrow"><div class="k-hd"><span cl
   <div class="k-fp"><span class="k-lab"><span>sha-256</span></span><span>${pairs.slice(0, 16).join(":")}</span><span>${pairs.slice(16).join(":")}</span></div>
   <div class="k-btns" style="grid-template-columns:minmax(0,1fr)"><span class="pri cur">trust this certificate</span></div></div>`;
 
-// Omarchy: the bar widget and its popup, a playable copy
-const BAR = { st: "both", open: true, alt: false, fold: { add: false, share: true, alive: true, flight: false, lately: true } };
-const BSTATES = [["idle", "idle"], ["seed", "seeding"], ["down", "downloading"], ["both", "both moving"], ["err", "an error"], ["off", "unreachable"]];
-function mark3(st, alt, size) {
-  const off = st === "off", dn = !off && ["down", "both", "err"].includes(st), up = !off && ["seed", "both", "err"].includes(st);
-  const ring = "M9 9 H15 V15 H9 Z M10.6 10.6 H13.4 V13.4 H10.6 Z";
-  const q = off ? `<path class="q err" fill-rule="evenodd" d="${ring}"/>` : alt ? `<path class="q alt" fill-rule="evenodd" d="${ring}"/>` : `<path class="q${st === "err" ? " err" : ""}" d="M9 9 H15 V15 H9 Z"/>`;
-  return `<svg class="mk3" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path class="a${dn ? " dn" : ""}" d="M1 8 H6 V18 H16 V23 H1 Z"/><path class="a${up ? " up" : ""}" d="M8 1 H23 V16 H18 V6 H8 Z"/>${q}</svg>`;
+// Omarchy: the bar widget and its popup, a playable copy (C67, board 74). The mode is the window's
+// own (AS), so a pick here shows in the window's status line and the other way round.
+const BAR = { st: "calm", open: true, page: "main", keys: false, fold: {}, msg: "", opt: { wake: true, badge: true, landed: 3 } };
+const BSTATES = [["calm", "calm"], ["needs", "needs you"], ["ask", "an agent asks"], ["down", "unreachable"], ["off", "not running"]];
+const BLIM = { off: ["↓ 20 MB/s", "↑ 6.00 MB/s"], turtle: ["↓ 300 KB/s", "↑ 50 KB/s"], burst: ["↓ ∞", "↑ 2.00 MB/s"] };
+const BKANA = { off: "通常", turtle: "低速", burst: "全開", speeds: "速度", torrents: "トレント", needs: "要対応", arriving: "受信中", landed: "完了" };
+function mark3(o, size) {
+  const sq = o.sq || "ok", q = { ok: "q", t: "q t", b: "q b", err: "q err", down: "q down" }[sq];
+  return `<svg class="mk3" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" style="opacity:${o.faint ? .45 : 1}"><path class="a${o.dn ? " dn" : ""}" d="M1 8 H6 V18 H16 V23 H1 Z"/><path class="a${o.up ? " up" : ""}" d="M8 1 H23 V16 H18 V6 H8 Z"/><path class="${q}" stroke-width="1.4" d="M9 9 H15 V15 H9 Z"/></svg>`;
 }
+const barNeeds = () => BAR.st === "calm" || BAR.st === "off" ? [] : ROWS.filter(r => isErr(r) || r.fail);
+function barPick(m) { setAlt(m === "off" ? null : m); drawBar(); }
 function drawBar() {
-  const st = BAR.st, off = st === "off", dnOn = ["down", "both", "err"].includes(st), upOn = ["seed", "both", "err"].includes(st);
-  const d = dnOn ? (BAR.alt ? 1000 : 3760) : 0, u = upOn ? (BAR.alt ? 200 : 778) : 0;
+  const st = BAR.st, down = st === "down", off = st === "off", mode = AS.on || "off", con = skin();
+  const [d, u] = down || off ? [0, 0] : totals(), needs = barNeeds(), ask = st === "ask";
   const short = k => k <= 0 ? "0" : k >= 1000 ? (k / 1000).toFixed(1) + "M" : Math.round(k) + "K";
-  const sec = (key, cap, sum, body) => `<div class="sec2${BAR.fold[key] ? " folded" : ""}"><button type="button" class="sh" data-b="fold:${key}"><span class="c">${cap}</span><span class="sum">${sum}</span><span class="ch">▾</span></button><div class="sb">${body}</div></div>`;
-  const flying = ROWS.filter(r => r.st === "down").slice(0, 3);
-  const raw = tideSeries(0), k = u > 0 ? u / (raw[raw.length - 1] * 1e6 / 60) : 1, spark = raw.map(v => v * k), mx = Math.max(...spark), pts = spark.map((v, i) => `${(i / (spark.length - 1) * 100).toFixed(2)},${(38 - v / mx * 34).toFixed(1)}`).join(" ");
-  const week = YEAR.slice(-7), wmax = Math.max(...week), dnames = Array.from({ length: 7 }, (_, i) => new Date(today.getTime() - (6 - i) * 86400000).toLocaleDateString("en-GB", { weekday: "short" }));
-  const g = ROWS.reduce((a, r) => a + given(r), 0), t = ROWS.reduce((a, r) => a + taken(r), 0);
-  const hdr = `<div class="hd">${mark3(st, BAR.alt, 30)}<div class="t"><b>omaseed</b><span><i style="${off ? "background:var(--red)" : ""}"></i>home · qBittorrent 5.2.3</span></div>
-    <div class="ib"><button type="button" class="alt${BAR.alt ? " on" : ""}" data-b="alt" title="Alternative speed limits (A)">◔</button><span title="Open omaseed (o)">${mark3("idle", false, 13)}</span><span title="Widget settings (,)">⚙</span></div></div>`;
-  const body = off ? `<div class="blk"><div style="border-left:2px solid var(--red);padding:6px 10px;background:color-mix(in srgb,var(--red) 6%,transparent);font-size:11.5px"><b style="color:var(--fg-bright);font-weight:500">unreachable · connection refused · retrying in 10 s</b><br><span style="color:var(--fg-dark)">Showing the last known state. Press r to retry now.</span></div></div>`
-    : `<div class="blk"><div class="speeds"><div class="stat"><b class="${BAR.alt ? "alt" : ""}"><i style="color:var(--blue)">↓</i>${d ? spd(d) : "0 B/s"}</b><span>download</span></div><div class="stat"><b class="${BAR.alt ? "alt" : ""}"><i style="color:var(--green)">↑</i>${u ? spd(u) : "0 B/s"}</b><span>upload</span></div></div>
-      ${BAR.alt ? `<div class="altl">◔ alternative limits · ↓ 1 MB/s · ↑ 200 KB/s</div>` : ""}
-      <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polygon class="ar" points="0,40 ${pts} 100,40"/><polyline class="ln" points="${pts}"/></svg>
-      <div class="scap"><span>upload · last hour</span><span>now ${spd(u)} · peak ${spd(mx * 1e6 / 60)}</span></div></div>`;
+  const jpk = k => con ? `<em class="jp">${BKANA[k]}</em>` : "";
+  const sq = down ? "down" : needs.length ? "err" : mode === "turtle" ? "t" : mode === "burst" ? "b" : "ok";
+  const markOf = size => mark3({ dn: !down && !off && d > 0, up: !down && !off && u > 0, sq: off ? "ok" : sq, faint: off }, size);
+  const count = ask ? "?" : needs.length && BAR.opt.badge ? String(needs.length) : "";
+  const until = AS.until ? hm(AS.until) : "";
+  const endLine = mode === "burst" ? `<span class="b">burst</span> <b>${until ? "until " + until : "until you stop it"}</b> · by hand · then turtle`
+    : mode === "turtle" ? `<span class="t">turtle</span> · by hand · <b>until you pick another</b>` : "normal · no schedule";
+  const fold = (key, cap, sum, red, n) => `<button type="button" class="fh${BAR.fold[key] ? " folded" : ""}" data-b="fold:${key}" aria-expanded="${!BAR.fold[key]}"><span class="c${red ? " red" : ""}">${cap}${jpk(key)}${n != null ? `<span class="n">${pad2(n)}</span>` : ""}</span><span class="sum">${BAR.fold[key] ? sum : ""}</span><span class="ch"></span></button>`;
+  const row = o => `<button type="button" class="row" data-b="${o.act}"><span class="g ${o.gc}">${o.g}</span><span class="nm">${esc(o.name)}<span class="meta">${esc(o.meta)}</span></span><span class="fx"><span class="f${o.fr ? " r" : ""}">${esc(o.fact)}</span><span class="c">${o.cap}</span></span>${o.p != null ? `<span class="bar"><i class="${mode === "turtle" ? "t" : ""}" style="width:${o.p}%"></i></span>` : ""}<span class="sn">${esc(o.sn)}</span></button>`;
+  const head = `<div class="hd">${markOf(22)}<div><div class="ttl">omaseed ↗</div><div class="srv"><i class="${down ? "down" : ""}"></i>home · qBittorrent 5.2.3 ▾</div></div>
+    <div class="btns"><button type="button" data-b="raise" title="Open omaseed (o)" aria-label="Open omaseed">⧉</button><button type="button" class="${BAR.page === "opts" ? "on" : ""}" data-b="gear" title="The widget's settings (shift ,)" aria-label="The widget's settings"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v2.2M8 12.3v2.2M1.5 8h2.2M12.3 8h2.2M3.4 3.4l1.6 1.6M11 11l1.6 1.6M3.4 12.6L5 11M11 5l1.6-1.6"/></svg></button></div></div>`;
+  let body = "";
+  if (off) body = `<div class="dead"><span>omaseed is not running.</span><span class="dim">The widget shows what the app reports.</span><button type="button" data-b="start">${con ? "START OMASEED" : "Start omaseed"}</button></div>`;
+  else if (BAR.page === "opts") {
+    const opt = (k, t, s, v) => `<button type="button" class="opt" data-b="opt:${k}"><b>${t}</b><span>${s}</span><span class="v${v === "off" ? "" : " on"}">${v}</span></button>`;
+    body = `<div class="fh" style="cursor:default"><span class="c">the widget</span></div><div class="opts">
+      ${opt("wake", "Wake on needs you", "the rail comes out when something needs you, or an agent asks", BAR.opt.wake ? "on" : "off")}
+      ${opt("badge", "The count", "on the mark while anything needs you; ? while an agent asks", BAR.opt.badge ? "on" : "off")}
+      ${opt("landed", "Landed today", "how many rows, 0 to 5", String(BAR.opt.landed))}</div>`;
+  } else {
+    if (ask) body += `<button type="button" class="band" data-b="ask"><span class="mk">?</span><span><b>Claude asks to move 3 torrents to movies</b><br><span class="dim">waiting 0:42 · answered in the ask window</span></span><span class="go">show the ask ↵</span></button>`;
+    if (down) body += `<button type="button" class="band red" data-b="retry"><span class="mk">×</span><span><b>home isn't answering</b><br><span class="dim">connection refused · retrying in 10 s</span></span><span class="go">retry r</span></button>`;
+    const fsum = down ? "the server isn't answering" : `<span class="${mode === "turtle" ? "t" : mode === "burst" ? "b" : ""}">${mode === "off" ? "normal" : mode}</span>${mode === "burst" ? (until ? " until " + until : " until you stop it") : ""} · ↓ ${spd(d)} ↑ ${spd(u)}`;
+    body += fold("speeds", "speeds", fsum);
+    if (!BAR.fold.speeds) {
+      const segs = ["off", "turtle", "burst"].map((m, i) => `<button type="button" class="${mode === m ? "on " : ""}${m === "turtle" ? "t" : m === "burst" ? "b" : ""}" data-b="mode:${m}" aria-pressed="${mode === m}" title="${i + 1}"><span class="nm">${{ off: "Normal", turtle: "Turtle", burst: "Burst" }[m]}${jpk(m)}</span><span class="lim">${BLIM[m][0]}</span><span class="lim">${BLIM[m][1]}</span></button>`).join("");
+      const lens = mode === "burst" && !down ? `<div class="lens"><span>ends after</span>${["30 min", "1 h", "until I stop it"].map((t, i) => `<button type="button" class="${AS.lasts === i ? "on" : ""}" data-b="len:${i}">${t}</button>`).join("")}</div>` : "";
+      const held = mode === "turtle" ? " held" : "";
+      const nArr = ROWS.filter(r => qOf(r) === "arr").length;
+      body += `<div class="spd"><div class="now"><span><span class="v dn${held}">↓ ${d ? spd(d).split(" ")[0] : "0"}</span><span class="u">${d >= 1000 ? "MB/s" : "KB/s"}</span></span><span><span class="v up${held}">↑ ${u ? spd(u).split(" ")[0] : "0"}</span><span class="u">${u >= 1000 ? "MB/s" : "KB/s"}</span></span></div>
+        <div class="seg" role="group" aria-label="Speed mode">${segs}</div>${lens}<span class="end">${down ? "the server isn't answering · nothing can be picked" : endLine}</span>${down ? "" : `<span class="sent">${nArr} arriving · giving back ${spd(u)}</span>`}</div>`;
+    }
+    const mrows = [PAUSED ? ["▷", "Resume Torrents", `${PAUSED.length} held`, "p", "resume"] : ["‖", "Pause Torrents", `stops ${ROWS.filter(r => !isStopped(r)).length} running`, "p", "pause"],
+      ["＋", "Add Torrent", `<span class="a">${DL.length >= 2 ? "2 .torrent files from today" : "a .torrent from today"} ›</span>`, "a", "add"], ["⌕", "Search Torrents", "", "/", "search"], ["≡", "Settings", "", ",", "settings"]];
+    body += fold("torrents", "torrents", mrows.map(r => r[1].split(" ")[0]).join(" · "));
+    if (!BAR.fold.torrents) body += `<div class="menu">${mrows.map(([g, l, dt, k, a]) => `<button type="button" class="mrow" data-b="${a}"><span class="gl">${g}</span><span class="lb">${l}${con ? `<em class="jp">${{ pause: "一時停止", resume: "再開", add: "追加", search: "検索", settings: "設定" }[a]}</em>` : ""}</span><span class="dt${dt.startsWith("<") ? " a" : ""}">${dt}<span class="k">${k}</span></span></button>`).join("")}</div>`;
+    const grp = (key, cap, rows, red) => { if (!rows.length) return ""; body += fold(key, cap, `${rows.length} · ${esc(rows[0].name)}`, red, rows.length); if (!BAR.fold[key]) body += `<div class="grp">${rows.slice(0, 3).map(row).join("")}</div>`; };
+    grp("needs", "needs you", needs.map(r => r.fail ? { act: "show:" + r.id, g: "!", gc: "r", name: r.name, meta: `${r.cat} · ${gb(r.size)}`, fact: "move failed", fr: 1, cap: "needs you", sn: `qBittorrent couldn't move it to ${r.fail.to}.` }
+      : { act: "show:" + r.id, g: "!", gc: "r", name: r.name, meta: `${r.cat} · ${gb(r.size)}`, fact: r.cause || "errored", fr: 1, cap: "stopped", sn: "qBittorrent can't write in its folder." }), true);
+    const arr = PAUSED ? [] : ROWS.filter(r => r.st === "down").sort((a, b) => capped(b.dl, 0) - capped(a.dl, 0)).map(r => ({ act: "show:" + r.id, g: "↓", gc: "bl", name: r.name, meta: `${r.cat} · ${gb(r.size)}`, fact: eta(r), cap: "to ready", sn: `${pct(r)} % of ${gb(r.size)} · from ${r.sp.split(" / ")[0]} seeds at ${spd(capped(r.dl, 0))}`, p: r.prog }));
+    const land = ROWS.filter(r => r.doneAt >= MIDNIGHT).sort((a, b) => b.doneAt - a.doneAt).slice(0, BAR.opt.landed).map(r => ({ act: "show:" + r.id, g: "✓", gc: "gr", name: r.name, meta: `${r.cat} · ${gb(r.size)}`, fact: hm(r.doneAt), cap: "landed", sn: `in ${r.cat} · ↵ opens its folder` }));
+    if (!down) { grp("arriving", "arriving", arr); grp("landed", "landed today", land); }
+    if (!down && !arr.length && !needs.length) body += `<div class="calm">${PAUSED ? `${PAUSED.length} torrents held by Pause Torrents · ` : ""}nothing arriving · ${land.length} landed today</div>`;
+  }
+  const keys = BAR.keys ? `<div class="keys"><span><b>1 2 3</b> speeds</span><span><b>A</b> last pick</span><span><b>p</b> pause</span><span><b>a</b> add</span><span><b>/</b> search</span><span><b>j k</b> move</span><span><b>↵</b> press</span><span><b>space</b> fold</span><span><b>o</b> omaseed</span><span><b>esc</b></span></div>` : "";
+  const foot = off ? "" : `<div class="ft"><button type="button" class="${BAR.keys ? "on" : ""}" data-b="keys" aria-expanded="${BAR.keys}">keys ?</button><button type="button" data-b="quit">quit omaseed</button></div>${keys}`;
   R("repBar").innerHTML = `<div class="barw k">
     <div class="obar" aria-label="An Omarchy bar (picture)"><span class="ws"><b>1</b><span>2</span><span>3</span><span>4</span></span><span class="clk">${new Date().toTimeString().slice(0, 5)}</span>
-      <button type="button" class="me${BAR.open ? " open" : ""}" data-b="open" title="L: panel  M: alt-speed  R: open omaseed">${mark3(st, BAR.alt, 15)}${off ? "" : `<span class="sp${BAR.alt ? " alt" : ""}">↓${short(d)} ↑${short(u)}</span>`}</button></div>
+      <button type="button" class="me${BAR.open ? " open" : ""}" data-b="open" title="L: popup · M: ${AS.on ? "normal" : AS.last} · R: omaseed"><span class="slot">${markOf(15)}${count ? `<span class="badge${ask ? " ask" : ""}">${count}</span>` : ""}</span>${off || down ? "" : `<span class="sp${mode === "turtle" ? " t" : mode === "burst" ? " b" : ""}">↓${short(d)} ↑${short(u)}</span>`}</button></div>
     <div class="states"><span class="lbl" style="align-self:center;margin-right:4px">show</span>${BSTATES.map(([k, t]) => `<button type="button" class="k-chip${BAR.st === k ? " on" : ""}" data-b="st:${k}">${t}</button>`).join("")}</div>
-    ${BAR.open ? `<div class="pop">${hdr}<div class="sepl"></div>${body}
-      ${sec("add", "add", "2 ready: pasted and Downloads", `<div class="src"><span class="ck on"></span><span>debian-13.1.0-amd64-netinst.iso</span><span class="o">pasted · magnet</span></div>
-        <div class="src"><span class="ck on"></span><span>Caminandes 3 Llamigos (CC-BY).torrent</span><span class="o">Downloads · 38 min ago</span></div>
-        <div class="src"><span class="ck"></span><span>ubuntu-26.04.1-desktop-amd64.iso.torrent</span><span class="o dup">already on home</span></div>
-        <div class="k-chips"><span class="k-chip">none</span><span class="k-chip on">linux</span><span class="k-chip">movies</span></div><span class="note">→ /data/torrents/linux · automatic management</span>
-        <div style="display:flex;gap:8px;align-items:center"><span class="k-btns" style="display:flex;gap:6px"><span class="pri" style="padding:0 12px">Add 2</span><span style="padding:0 12px">Browse…</span></span><span class="note">ctrl+v pastes a link here</span></div>`)}
-      ${sec("share", "your share", `${gb(YEAR[YEAR.length - 1])} given today · ratio ${(g / t).toFixed(2)}`, `<div class="speeds"><div class="stat"><b>${gb(g)}</b><span>given</span></div><div class="stat"><b>${gb(t)}</b><span>taken</span></div><div class="stat"><b>${(g / t).toFixed(2)}</b><span>ratio</span></div></div>
-        <div class="week">${week.map((v, i) => `<i class="${i === 6 ? "today" : ""}" style="height:${Math.max(4, v / wmax * 100)}%"></i>`).join("")}</div><div class="days">${dnames.map(n => `<span>${n}</span>`).join("")}</div>
-        <span class="note">${gb(week.reduce((a, v) => a + v, 0))} seeded this week · ${ROWS.filter(r => r.st === "seed").length} seeding</span>`)}
-      ${sec("alive", "keeping alive", "2 with 2 or fewer seeds · 1 only you", `<div><b style="color:var(--accent);font-size:17px;font-weight:500">2</b> <span class="note">torrents you hold with 2 or fewer seeds</span></div>
-        <div class="row2"><div class="tp"><span>Tears of Steel 4K (CC-BY)</span><span style="color:var(--accent)">only you · 2 waiting</span></div></div><div class="row2"><div class="tp"><span>Sintel 1080p (CC-BY)</span><span>you + 1 · 3 waiting</span></div></div>`)}
-      ${sec("flight", "in flight", flying.length ? `${flying.length} · ${flying.map(r => r.name.split(/[-_ ]/)[0] + " " + r.prog.toFixed(1) + " %").join(" · ")}` : "nothing downloading",
-        flying.length ? flying.map(r => `<div class="row2${BAR.alt ? " alt" : ""}"><div class="tp"><span>${esc(r.name)}</span><span>${r.prog.toFixed(1)} % · ${eta(r)}</span></div><div class="pg"><i style="width:${r.prog}%"></i></div></div>`).join("") : `<span class="note">nothing in flight</span>`)}
-      ${sec("lately", "lately", "Spring (2019) 4K finished 2 h ago", `<div class="feed"><span class="g">✓</span><span>Spring (2019) 4K (CC-BY)</span><span class="m">finished · 4.61 GB · movies · 2 h ago</span></div>
-        <div class="feed"><span class="g" style="color:var(--accent)">◆</span><span>Big Buck Bunny 4K (CC-BY)<span class="bd">ratio 5.0</span></span><span class="m">reached ratio 5.0 · 1 h ago</span></div>
-        <div class="feed"><span class="g" style="color:var(--accent)">◆</span><span>Tears of Steel 4K (CC-BY)<span class="bd">paid back</span></span><span class="m">reached ratio 1.0 · yesterday</span></div>`)}
-      <div class="ft"><b>a</b> add · <b>o</b> omaseed · <b>A</b> alt-speed · <b>j k</b> move · <b>space</b> fold · <b>esc</b> close</div></div>` : ""}</div>`;
+    ${BAR.open ? `<div class="pop${con ? " console" : ""}${down ? " dim" : ""}">${head}${body}${BAR.msg ? `<div class="tried">${BAR.msg}</div>` : ""}${foot}</div>` : ""}</div>`;
 }
+const raise = () => app.scrollIntoView({ behavior: "smooth", block: "center" });
 R("repBar").addEventListener("click", e => {
-  const b = e.target.closest("[data-b]"); if (!b) return; const v = b.dataset.b;
+  const b = e.target.closest("[data-b]"); if (!b) return; const v = b.dataset.b; BAR.msg = "";
   if (v === "open") BAR.open = !BAR.open;
-  else if (v === "alt") BAR.alt = !BAR.alt;
-  else if (v.startsWith("st:")) BAR.st = v.slice(3);
+  else if (v.startsWith("st:")) { BAR.st = v.slice(3); BAR.page = "main"; }
   else if (v.startsWith("fold:")) BAR.fold[v.slice(5)] = !BAR.fold[v.slice(5)];
+  else if (v.startsWith("mode:")) return barPick(v.slice(5));
+  else if (v.startsWith("len:")) { AS.lasts = +v.slice(4); setAlt("burst"); }
+  else if (v.startsWith("opt:")) { const k = v.slice(4); if (k === "landed") BAR.opt.landed = (BAR.opt.landed + 1) % 6; else BAR.opt[k] = !BAR.opt[k]; }
+  else if (v.startsWith("show:")) { const r = byId(+v.slice(5)); S.filter = { k: "ids", v: new Set([r.id]), of: r.name }; face("lib"); raise(); }
+  else if (v === "gear") BAR.page = BAR.page === "opts" ? "main" : "opts";
+  else if (v === "keys") BAR.keys = !BAR.keys;
+  else if (v === "pause") { PAUSED = ROWS.filter(r => !isStopped(r)).map(r => r.id); toggle(PAUSED); note(`paused ${PAUSED.length} torrents · resume torrents starts exactly those`); render(); }
+  else if (v === "resume") { const n = PAUSED.length; toggle(PAUSED); PAUSED = null; note(`started the ${n} torrents Pause Torrents stopped`); render(); }
+  else if (v === "add") { openAdd(); raise(); }
+  else if (v === "search") { face("search"); raise(); }
+  else if (v === "raise") raise();
+  else if (v === "start" || v === "retry") { BAR.st = "calm"; }
+  else BAR.msg = { settings: "Opens omaseed's Settings: in omaseed, this demo stops here.", quit: "Quits omaseed: this demo keeps it running.", ask: "Brings the ask window forward: in omaseed, this demo has none." }[v] || "";
   drawBar();
 });
-R("repBar").addEventListener("auxclick", e => { if (e.button === 1 && e.target.closest("[data-b=open]")) { e.preventDefault(); BAR.alt = !BAR.alt; drawBar(); } });
+R("repBar").addEventListener("auxclick", e => { if (e.button === 1 && e.target.closest("[data-b=open]")) { e.preventDefault(); barPick(AS.on ? "off" : AS.last); } });
+drawBarHook = drawBar;
 
 R("repNotes").innerHTML = `<div class="notes">
   <div class="k-notif"><div class="t"><span class="g">✓</span>Download complete<span class="app">omaseed</span></div><div class="b">archlinux-2026.09.01-x86_64.iso · 1.31 GB · linux</div><div class="a"><span>open folder</span><span>show</span></div><div class="cd"></div></div>

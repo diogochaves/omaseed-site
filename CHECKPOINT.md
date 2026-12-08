@@ -3,7 +3,14 @@
 Where the work stopped and what comes next. Replace this file as the work moves on.
 
 ## Done
-- **The v0.18 to v0.29 features are on the page** (2026-12-08, draft version 4, not pushed yet):
+- **v0.30.0's bar widget is on the page** (2026-12-08, draft version 5, not pushed yet): the
+  Omarchy section's replica is the new popup (C67, board 74): Normal · Turtle · Burst with their
+  limits and the end line, the burst chips, the launcher's rows, needs you / arriving / landed
+  today, the ask band, unreachable and not running, folds with summaries, the gear's settings
+  page, keys and quit in the foot, the count on the mark, drawn in Console too. Its mode is the
+  window's own (`AS`), so a pick in either shows in both. Pill, changelog (v0.30.0 alone) and the
+  turtle card's words follow. Checked in an omabox at 1920, Omarchy and Console, dark and light.
+- **The v0.18 to v0.29 features are on the page** (2026-12-08, draft version 4, live):
   the window's Space groups by folder, drive or tracker (`b`), paints by state or swarm health
   (`B`), draws each group's health strip (a click sets `seeds:`), a drive's second line; the
   palette and `?` have them. The demo gained a private tracker (`tracker-a.example`) and `hc`,
